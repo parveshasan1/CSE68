@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>CSE 68_F Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #eef1ee;
+        --surface: #ffffff;
+        --surface-2: #f4f6f3;
+        --ink: #16211b;
+        --ink-2: #48564e;
+        --ink-3: #75827a;
+        --line: #d9dfd9;
+        --green: #0c5a41;
+        --green-deep: #083f2e;
+        --green-soft: #e2efe8;
+        --amber: #b45309;
+        --amber-soft: #fdf0dd;
+        --red: #b3261e;
+        --red-soft: #fbe7e5;
+        --shadow: 0 1px 2px rgba(16, 34, 24, .06), 0 8px 24px -12px rgba(16, 34, 24, .18);
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0e130f;
+          --surface: #171d18;
+          --surface-2: #1d251e;
+          --ink: #e8efe9;
+          --ink-2: #a9b8ad;
+          --ink-3: #7d8d81;
+          --line: #2a342b;
+          --green: #3fae85;
+          --green-deep: #0c2a1f;
+          --green-soft: #173529;
+          --amber: #e8a04c;
+          --amber-soft: #3a2a12;
+          --red: #f0867e;
+          --red-soft: #3d1d1a;
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 28px -14px rgba(0,0,0,.6);
+          color-scheme: dark;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Public Sans", system-ui, sans-serif;
+        font-size: 15px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      a { color: var(--green); }
+
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 16px 64px; }
+
+      /* ---------- Header ---------- */
+      header.hero {
+        background: var(--green-deep);
+        color: #eaf4ee;
+        margin: 0 -16px;
+        padding: 28px 16px 22px;
+      }
+      .hero-inner { max-width: 1060px; margin: 0 auto; }
+      .hero-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+      .hero h1 {
+        font-family: "Archivo", sans-serif;
+        font-size: clamp(26px, 5vw, 38px);
+        font-weight: 800;
+        letter-spacing: -.01em;
+        margin: 0;
+        line-height: 1.1;
+      }
+      .hero .sub { margin: 6px 0 0; color: #a9cbb9; font-size: 14px; }
+      .hero .sub b { color: #eaf4ee; font-weight: 600; }
+      .refresh-btn {
+        appearance: none;
+        border: 1px solid rgba(234,244,238,.35);
+        background: rgba(234,244,238,.08);
+        color: #eaf4ee;
+        font: 600 13px "Public Sans", sans-serif;
+        border-radius: 8px;
+        padding: 8px 14px;
+        cursor: pointer;
+        display: inline-flex; align-items: center; gap: 7px;
+        min-height: 36px;
+      }
+      .refresh-btn:hover { background: rgba(234,244,238,.16); }
+      .refresh-btn .spin { display: inline-block; }
+      .refresh-btn.loading .spin { animation: rot 1s linear infinite; }
+      @keyframes rot { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) { .refresh-btn.loading .spin { animation: none; } html { scroll-behavior: auto; } }
+      .hero-meta { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: #a9cbb9; }
+      .hero-meta .today { font-family: "IBM Plex Mono", monospace; color: #eaf4ee; }
+
+      /* ---------- Up next strip ---------- */
+      .upnext {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-top: -2px;
+        padding-top: 18px;
+      }
+      @media (max-width: 640px) { .upnext { grid-template-columns: 1fr; } }
+      .upnext-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+        padding: 16px 18px;
+      }
+      .upnext-card .label {
+        font-size: 11px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
+        color: var(--ink-3); margin: 0 0 6px;
+      }
+      .upnext-card .big { font-family: "Archivo", sans-serif; font-weight: 700; font-size: 19px; margin: 0; line-height: 1.25; }
+      .upnext-card .detail { margin: 4px 0 0; color: var(--ink-2); font-size: 13.5px; }
+      .upnext-card .count {
+        display: inline-block; margin-top: 10px;
+        font-family: "IBM Plex Mono", monospace; font-size: 12.5px; font-weight: 600;
+        background: var(--green-soft); color: var(--green);
+        padding: 3px 9px; border-radius: 999px;
+      }
+      .upnext-card .count.hot { background: var(--red-soft); color: var(--red); }
+      .upnext-card .count.warm { background: var(--amber-soft); color: var(--amber); }
+
+      /* ---------- Section nav ---------- */
+      nav.chips {
+        position: sticky; top: 0; z-index: 20;
+        background: var(--bg);
+        padding: 14px 0 10px;
+        display: flex; gap: 8px; flex-wrap: wrap;
+      }
+      nav.chips a {
+        text-decoration: none;
+        color: var(--ink-2);
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 7px 14px;
+        font-size: 13.5px; font-weight: 600;
+        display: inline-flex; align-items: center; min-height: 36px;
+      }
+      nav.chips a:hover { color: var(--green); border-color: var(--green); }
+
+      /* ---------- Sections ---------- */
+      section { margin-top: 30px; scroll-margin-top: 76px; }
+      .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+      .sec-head h2 { font-family: "Archivo", sans-serif; font-size: 21px; font-weight: 700; margin: 0; letter-spacing: -.01em; }
+      .sec-head .hint { color: var(--ink-3); font-size: 13px; }
+
+      /* Notices */
+      .notice-list { display: grid; gap: 10px; }
+      .notice {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: 15px 17px; box-shadow: var(--shadow);
+        display: grid; grid-template-columns: 74px 1fr; gap: 14px;
+      }
+      @media (max-width: 520px) { .notice { grid-template-columns: 1fr; gap: 6px; } }
+      .notice .date {
+        font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 600;
+        color: var(--green); background: var(--green-soft);
+        border-radius: 8px; padding: 6px 8px; text-align: center; align-self: start; line-height: 1.35;
+      }
+      .notice h3 { margin: 0 0 3px; font-size: 15.5px; font-weight: 700; }
+      .notice p { margin: 0; color: var(--ink-2); font-size: 14px; }
+
+      /* Routine */
+      .routine-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+      .day-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; }
+      .day-card.today { border-color: var(--green); }
+      .day-card header { padding: 11px 16px; background: var(--surface-2); display: flex; justify-content: space-between; align-items: center; }
+      .day-card header h3 { margin: 0; font-family: "Archivo", sans-serif; font-size: 15px; font-weight: 700; }
+      .day-card.today header { background: var(--green-soft); }
+      .today-tag { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--green); }
+      .class-row { display: flex; gap: 12px; padding: 10px 16px; border-top: 1px solid var(--line); align-items: baseline; }
+      .class-row .time { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--ink-2); white-space: nowrap; min-width: 92px; }
+      .class-row .course { font-weight: 600; font-size: 14px; }
+      .class-row .room { margin-left: auto; font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--ink-3); white-space: nowrap; }
+      .class-row.free .course { color: var(--ink-3); font-weight: 500; font-style: italic; }
+
+      /* Deadlines */
+      .dl-list { display: grid; gap: 10px; }
+      .dl {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: 14px 17px; box-shadow: var(--shadow);
+        display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; align-items: start;
+      }
+      .dl.past { opacity: .55; }
+      .dl h3 { margin: 0; font-size: 15.5px; font-weight: 700; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      .dl .type {
+        font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+        background: var(--surface-2); border: 1px solid var(--line); color: var(--ink-2);
+        padding: 2px 8px; border-radius: 999px;
+      }
+      .dl p { margin: 2px 0 0; color: var(--ink-2); font-size: 14px; grid-column: 1 / -1; }
+      .dl .when { text-align: right; }
+      .dl .when .d { font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600; display: block; }
+      .dl .when .left { font-size: 12.5px; font-weight: 700; color: var(--green); }
+      .dl .when .left.hot { color: var(--red); }
+      .dl .when .left.warm { color: var(--amber); }
+      .dl .when .left.gone { color: var(--ink-3); font-weight: 500; }
+
+      /* Resources */
+      .res-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+      .res {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: 15px 17px; box-shadow: var(--shadow);
+      }
+      .res h3 { margin: 0 0 4px; font-size: 15px; font-weight: 700; }
+      .res p { margin: 0; color: var(--ink-2); font-size: 13.5px; }
+      .res .tags { display: flex; gap: 6px; margin-bottom: 9px; flex-wrap: wrap; }
+      .tag {
+        font-size: 11px; font-weight: 700; letter-spacing: .04em;
+        padding: 2px 8px; border-radius: 999px;
+        background: var(--green-soft); color: var(--green);
+      }
+      .tag.neutral { background: var(--surface-2); color: var(--ink-2); border: 1px solid var(--line); }
+      .res .open-btn {
+        display: inline-flex; align-items: center; gap: 6px;
+        margin-top: 11px;
+        background: var(--green); color: #fff;
+        font-size: 13px; font-weight: 700;
+        text-decoration: none;
+        padding: 7px 14px; border-radius: 8px;
+        min-height: 36px;
+      }
+      .res .open-btn:hover { filter: brightness(1.12); }
+
+      /* Members */
+      .member-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+      .member { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 15px 17px; box-shadow: var(--shadow); display: flex; gap: 13px; }
+      .avatar {
+        width: 42px; height: 42px; border-radius: 50%; flex: none;
+        background: var(--green-soft); color: var(--green);
+        display: flex; align-items: center; justify-content: center;
+        font-family: "Archivo", sans-serif; font-weight: 700; font-size: 15px;
+      }
+      .member h3 { margin: 0; font-size: 15px; font-weight: 700; }
+      .member .id { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--ink-3); }
+      .member .role { font-size: 12.5px; font-weight: 700; color: var(--green); margin-top: 1px; }
+      .member p { margin: 3px 0 0; color: var(--ink-2); font-size: 13.5px; }
+
+      /* States */
+      .state {
+        background: var(--surface); border: 1px dashed var(--line); border-radius: 12px;
+        padding: 26px 20px; text-align: center; color: var(--ink-2);
+      }
+      .state .retry {
+        margin-top: 12px; appearance: none; border: 1px solid var(--green); color: var(--green);
+        background: transparent; font: 600 13.5px "Public Sans", sans-serif;
+        border-radius: 8px; padding: 8px 16px; cursor: pointer; min-height: 36px;
+      }
+      .skeleton { display: grid; gap: 10px; }
+      .skel { height: 74px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); position: relative; overflow: hidden; }
+      .skel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(127,150,135,.14), transparent); animation: shimmer 1.4s infinite; transform: translateX(-100%); }
+      @keyframes shimmer { to { transform: translateX(100%); } }
+      @media (prefers-reduced-motion: reduce) { .skel::after { animation: none; } }
+
+      footer { margin-top: 44px; border-top: 1px solid var(--line); padding-top: 18px; color: var(--ink-3); font-size: 13px; display: flex; flex-wrap: wrap; gap: 6px 20px; justify-content: space-between; }
+      footer a { font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="hero">
+        <div class="hero-inner">
+          <div class="hero-top">
+            <div>
+              <h1>CSE 68_F Hub</h1>
+              <p class="sub"><b>DIU CSE · Batch 251 · Section 68_F</b> — notices, routine, deadlines, resources and members in one place.</p>
+            </div>
+            <button class="refresh-btn" id="refreshBtn" type="button"><span class="spin" aria-hidden="true">↻</span> Refresh</button>
+          </div>
+          <div class="hero-meta">
+            <span>Today: <span class="today" id="todayLabel">—</span></span>
+            <span id="updatedLabel">Loading data from the section Sheet…</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="upnext" id="upnext" hidden>
+        <div class="upnext-card" id="nextClassCard"></div>
+        <div class="upnext-card" id="nextDeadlineCard"></div>
+      </div>
+
+      <nav class="chips" aria-label="Sections">
+        <a href="#notices">Notices</a>
+        <a href="#routine">Routine</a>
+        <a href="#deadlines">Deadlines</a>
+        <a href="#resources">Resources</a>
+        <a href="#members">Members</a>
+      </nav>
+
+      <section id="notices">
+        <div class="sec-head"><h2>Notice Board</h2><span class="hint" id="noticeCount"></span></div>
+        <div id="noticeBody"><div class="skeleton"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div></div>
+      </section>
+
+      <section id="routine">
+        <div class="sec-head"><h2>Class Routine</h2><span class="hint">Weekly schedule</span></div>
+        <div id="routineBody"><div class="skeleton"><div class="skel"></div><div class="skel"></div></div></div>
+      </section>
+
+      <section id="deadlines">
+        <div class="sec-head"><h2>Deadlines &amp; Exams</h2><span class="hint" id="deadlineCount"></span></div>
+        <div id="deadlineBody"><div class="skeleton"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div></div>
+      </section>
+
+      <section id="resources">
+        <div class="sec-head"><h2>Resource Library</h2><span class="hint" id="resourceCount"></span></div>
+        <div id="resourceBody"><div class="skeleton"><div class="skel"></div><div class="skel"></div></div></div>
+      </section>
+
+      <section id="members">
+        <div class="sec-head"><h2>People</h2><span class="hint" id="memberCount"></span></div>
+        <div id="memberBody"><div class="skeleton"><div class="skel"></div><div class="skel"></div></div></div>
+      </section>
+
+      <footer>
+        <span>All data lives in the Google Sheet <b>“CSE 68_F Hub Data”</b> — edit the Sheet and this page updates for everyone.</span>
+        <a href="https://docs.google.com/spreadsheets/d/1Icy0A_OnpMQ5SUVISbCXF4c8yeWXgTUUJ60J3qpHHoQ/edit" target="_blank" rel="noopener">Open the Sheet ↗</a>
+      </footer>
+    </div>
+
+    <script>
+      var SHEET_ID = "1Icy0A_OnpMQ5SUVISbCXF4c8yeWXgTUUJ60J3qpHHoQ";
+      var TABS = ["Notices", "Routine", "Deadlines", "Resources", "Members"];
+      var DAY_ORDER = ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
+      var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+      function esc(s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      }
+
+      // gviz returns dates either as "2026-11-29" text or Date(2026,10,29) objects.
+      function cellVal(cell) {
+        if (!cell) return "";
+        if (cell.f != null && cell.f !== "") return String(cell.f);
+        var v = cell.v;
+        if (v == null) return "";
+        if (typeof v === "string" && /^Date\(/.test(v)) {
+          var m = v.match(/Date\((\d+),(\d+),(\d+)/);
+          if (m) return m[1] + "-" + String(+m[2] + 1).padStart(2, "0") + "-" + String(m[3]).padStart(2, "0");
+        }
+        return String(v);
+      }
+
+      function fetchTab(tab) {
+        var url = "https://docs.google.com/spreadsheets/d/" + SHEET_ID +
+          "/gviz/tq?tqx=out:json&headers=1&sheet=" + encodeURIComponent(tab) +
+          "&_=" + Date.now();
+        return fetch(url).then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.text();
+        }).then(function (text) {
+          var start = text.indexOf("{");
+          var end = text.lastIndexOf("}");
+          if (start < 0 || end < 0) throw new Error("Bad response");
+          var json = JSON.parse(text.slice(start, end + 1));
+          var table = json.table || {};
+          var labels = (table.cols || []).map(function (c) { return (c.label || "").trim(); });
+          var rows = (table.rows || []).map(function (row) {
+            var obj = {};
+            labels.forEach(function (label, i) {
+              obj[label] = cellVal(row.c ? row.c[i] : null).trim();
+            });
+            return obj;
+          });
+          return rows.filter(function (row) {
+            return Object.keys(row).some(function (k) { return row[k] !== ""; });
+          });
+        });
+      }
+
+      function parseDate(s) {
+        if (!s) return null;
+        var m = String(s).match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+        if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
+        var d = new Date(s);
+        return isNaN(d.getTime()) ? null : d;
+      }
+      function fmtDate(d) {
+        if (!d) return "";
+        return d.getDate() + " " + MONTHS[d.getMonth()] + " " + d.getFullYear();
+      }
+      function fmtDayShort(d) {
+        return DAY_ORDER[(d.getDay() + 1) % 7] ? ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][d.getDay()] : "";
+      }
+      function startOfDay(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+      function daysBetween(a, b) { return Math.round((startOfDay(b) - startOfDay(a)) / 86400000); }
+      function leftLabel(days) {
+        if (days < 0) return { text: Math.abs(days) + (Math.abs(days) === 1 ? " day ago" : " days ago"), cls: "gone" };
+        if (days === 0) return { text: "Today", cls: "hot" };
+        if (days === 1) return { text: "Tomorrow", cls: "hot" };
+        if (days <= 3) return { text: "In " + days + " days", cls: "warm" };
+        return { text: "In " + days + " days", cls: "" };
+      }
+
+      var state = { Notices: null, Routine: null, Deadlines: null, Resources: null, Members: null, errors: {} };
+
+      function renderNotices() {
+        var body = document.getElementById("noticeBody");
+        var rows = state.Notices;
+        if (!rows) { body.innerHTML = errorBox("Notices"); return; }
+        document.getElementById("noticeCount").textContent = rows.length + (rows.length === 1 ? " notice" : " notices");
+        if (!rows.length) { body.innerHTML = emptyBox("No notices yet. Add a row to the Notices tab of the Sheet."); return; }
+        var sorted = rows.slice().sort(function (a, b) {
+          var da = parseDate(a.Date), db = parseDate(b.Date);
+          if (da && db) return db - da;
+          return 0;
+        });
+        body.innerHTML = '<div class="notice-list">' + sorted.map(function (n) {
+          var d = parseDate(n.Date);
+          var dateHtml = d ? (d.getDate() + "<br>" + MONTHS[d.getMonth()]) : esc(n.Date || "—");
+          return '<article class="notice"><div class="date">' + dateHtml + '</div>' +
+            '<div><h3>' + esc(n.Title) + '</h3><p>' + esc(n.Details) + '</p></div></article>';
+        }).join("") + "</div>";
+      }
+
+      function renderRoutine() {
+        var body = document.getElementById("routineBody");
+        var rows = state.Routine;
+        if (!rows) { body.innerHTML = errorBox("Routine"); return; }
+        if (!rows.length) { body.innerHTML = emptyBox("No routine rows yet. Add rows to the Routine tab of the Sheet."); return; }
+        var todayName = DAY_ORDER[(new Date().getDay() + 1) % 7];
+        var byDay = {};
+        rows.forEach(function (r) { (byDay[r.Day] = byDay[r.Day] || []).push(r); });
+        var days = DAY_ORDER.filter(function (d) { return byDay[d]; });
+        Object.keys(byDay).forEach(function (d) { if (days.indexOf(d) < 0) days.push(d); });
+        body.innerHTML = '<div class="routine-grid">' + days.map(function (day) {
+          var classes = byDay[day].map(function (c) {
+            var free = /no classes/i.test(c.Course || "");
+            return '<div class="class-row' + (free ? " free" : "") + '">' +
+              '<span class="time">' + esc(c.Time || "—") + '</span>' +
+              '<span class="course">' + esc(c.Course) + '</span>' +
+              (free ? "" : '<span class="room">' + esc(c.Room) + '</span>') + '</div>';
+          }).join("");
+          return '<div class="day-card' + (day === todayName ? " today" : "") + '"><header><h3>' + esc(day) + '</h3>' +
+            (day === todayName ? '<span class="today-tag">Today</span>' : "") + '</header>' + classes + "</div>";
+        }).join("") + "</div>";
+      }
+
+      function renderDeadlines() {
+        var body = document.getElementById("deadlineBody");
+        var rows = state.Deadlines;
+        if (!rows) { body.innerHTML = errorBox("Deadlines"); return; }
+        var now = new Date();
+        var upcoming = rows.filter(function (r) { var d = parseDate(r.Date); return d && daysBetween(now, d) >= 0; }).length;
+        document.getElementById("deadlineCount").textContent = upcoming + " upcoming · " + rows.length + " total";
+        if (!rows.length) { body.innerHTML = emptyBox("No deadlines yet. Add rows to the Deadlines tab of the Sheet."); return; }
+        var sorted = rows.slice().sort(function (a, b) {
+          var da = parseDate(a.Date), db = parseDate(b.Date);
+          if (da && db) return da - db;
+          return 0;
+        });
+        body.innerHTML = '<div class="dl-list">' + sorted.map(function (r) {
+          var d = parseDate(r.Date);
+          var days = d ? daysBetween(now, d) : null;
+          var left = days === null ? { text: "", cls: "gone" } : leftLabel(days);
+          return '<article class="dl' + (days !== null && days < 0 ? " past" : "") + '">' +
+            '<h3>' + esc(r.Title) + (r.Type ? ' <span class="type">' + esc(r.Type) + '</span>' : "") + '</h3>' +
+            '<div class="when"><span class="d">' + esc(d ? fmtDayShort(d) + ", " + fmtDate(d) : (r.Date || "")) + '</span>' +
+            '<span class="left ' + left.cls + '">' + esc(left.text) + '</span></div>' +
+            (r.Details ? '<p>' + esc(r.Details) + '</p>' : "") + '</article>';
+        }).join("") + "</div>";
+      }
+
+      function renderResources() {
+        var body = document.getElementById("resourceBody");
+        var rows = state.Resources;
+        if (!rows) { body.innerHTML = errorBox("Resources"); return; }
+        document.getElementById("resourceCount").textContent = rows.length + (rows.length === 1 ? " item" : " items");
+        if (!rows.length) { body.innerHTML = emptyBox("No resources yet. Add rows to the Resources tab of the Sheet."); return; }
+        body.innerHTML = '<div class="res-grid">' + rows.map(function (r) {
+          var link = r.Link && /^https?:\/\//i.test(r.Link) ? r.Link : "";
+          return '<article class="res"><div class="tags">' +
+            (r.Course ? '<span class="tag">' + esc(r.Course) + '</span>' : "") +
+            (r.Type ? '<span class="tag neutral">' + esc(r.Type) + '</span>' : "") + '</div>' +
+            '<h3>' + esc(r.Title) + '</h3>' + (r.Note ? '<p>' + esc(r.Note) + '</p>' : "") +
+            (link ? '<a class="open-btn" href="' + esc(link) + '" target="_blank" rel="noopener">Open ↗</a>' : "") + '</article>';
+        }).join("") + "</div>";
+      }
+
+      function initials(name) {
+        return String(name || "?").split(/\s+/).filter(Boolean).slice(0, 2).map(function (w) { return w[0].toUpperCase(); }).join("");
+      }
+      function renderMembers() {
+        var body = document.getElementById("memberBody");
+        var rows = state.Members;
+        if (!rows) { body.innerHTML = errorBox("Members"); return; }
+        document.getElementById("memberCount").textContent = rows.length + (rows.length === 1 ? " person" : " people");
+        if (!rows.length) { body.innerHTML = emptyBox("No members yet. Add rows to the Members tab of the Sheet."); return; }
+        body.innerHTML = '<div class="member-list">' + rows.map(function (m) {
+          return '<article class="member"><div class="avatar" aria-hidden="true">' + esc(initials(m.Name)) + '</div><div>' +
+            '<h3>' + esc(m.Name) + (m.ID && m.ID !== "-" ? ' <span class="id">' + esc(m.ID) + '</span>' : "") + '</h3>' +
+            (m.Role ? '<div class="role">' + esc(m.Role) + '</div>' : "") +
+            (m.Note ? '<p>' + esc(m.Note) + '</p>' : "") + '</div></article>';
+        }).join("") + "</div>";
+      }
+
+      function renderUpNext() {
+        var wrap = document.getElementById("upnext");
+        var now = new Date();
+        var todayName = DAY_ORDER[(now.getDay() + 1) % 7];
+        var html = "";
+
+        // Next class: today first, else the next day in the week that has classes.
+        var classHtml = '<p class="label">Classes</p>';
+        var found = null;
+        if (state.Routine === null) {
+          classHtml += '<p class="big">Couldn’t load the routine</p><p class="detail">The Routine tab failed to load — tap Refresh to try again.</p>';
+        } else {
+          var byDay = {};
+          state.Routine.forEach(function (r) { if (!/no classes/i.test(r.Course || "")) (byDay[r.Day] = byDay[r.Day] || []).push(r); });
+          for (var i = 0; i < 7 && !found; i++) {
+            var dayName = DAY_ORDER[(now.getDay() + 1 + i) % 7];
+            if (byDay[dayName] && byDay[dayName].length) found = { day: dayName, offset: i, classes: byDay[dayName] };
+          }
+        }
+        if (found) {
+          var first = found.classes[0];
+          classHtml += '<p class="big">' + esc(first.Course) + '</p>' +
+            '<p class="detail">' + esc(found.classes.length + (found.classes.length === 1 ? " class" : " classes")) +
+            " · first at " + esc(first.Time) + (first.Room && first.Room !== "-" ? " · " + esc(first.Room) : "") + '</p>' +
+            '<span class="count' + (found.offset === 0 ? "" : "") + '">' + (found.offset === 0 ? "Today · " + esc(found.day) : found.offset === 1 ? "Tomorrow · " + esc(found.day) : esc(found.day)) + '</span>';
+        } else if (state.Routine !== null) {
+          classHtml += '<p class="big">No classes found</p><p class="detail">The Routine tab has no class rows.</p>';
+        }
+        document.getElementById("nextClassCard").innerHTML = classHtml;
+
+        var dlHtml = '<p class="label">Next deadline</p>';
+        var next = null;
+        if (state.Deadlines === null) {
+          dlHtml += '<p class="big">Couldn’t load deadlines</p><p class="detail">The Deadlines tab failed to load — tap Refresh to try again.</p>';
+          document.getElementById("nextDeadlineCard").innerHTML = dlHtml;
+          wrap.hidden = false;
+          return;
+        }
+        if (state.Deadlines) {
+          state.Deadlines.forEach(function (r) {
+            var d = parseDate(r.Date);
+            if (d && daysBetween(now, d) >= 0 && (!next || d < next.date)) next = { row: r, date: d };
+          });
+        }
+        if (next) {
+          var days = daysBetween(now, next.date);
+          var left = leftLabel(days);
+          dlHtml += '<p class="big">' + esc(next.row.Title) + '</p>' +
+            '<p class="detail">' + esc(fmtDayShort(next.date) + ", " + fmtDate(next.date)) + (next.row.Details ? " · " + esc(next.row.Details) : "") + '</p>' +
+            '<span class="count ' + left.cls + '">' + esc(left.text) + '</span>';
+        } else {
+          dlHtml += '<p class="big">Nothing upcoming</p><p class="detail">No future deadlines in the Sheet right now.</p>';
+        }
+        document.getElementById("nextDeadlineCard").innerHTML = dlHtml;
+        wrap.hidden = false;
+      }
+
+      function emptyBox(msg) { return '<div class="state">' + esc(msg) + "</div>"; }
+      function errorBox(tab) {
+        return '<div class="state">Could not load the <b>' + esc(tab) + '</b> tab from the Sheet. Check your connection, or that the Sheet is still shared as “Anyone with the link can view”.' +
+          '<br><button class="retry" type="button" onclick="loadAll()">Try again</button></div>';
+      }
+
+      function renderAll() {
+        renderNotices(); renderRoutine(); renderDeadlines(); renderResources(); renderMembers(); renderUpNext();
+      }
+
+      var loading = false;
+      var lastOkTime = null;
+
+      function loadAll() {
+        if (loading) return;
+        loading = true;
+        var btn = document.getElementById("refreshBtn");
+        btn.classList.add("loading");
+        document.getElementById("updatedLabel").textContent = "Refreshing from the Sheet…";
+        var failed = [];
+        var jobs = TABS.map(function (tab) {
+          return fetchTab(tab).then(function (rows) {
+            state[tab] = rows;
+          }).catch(function () {
+            failed.push(tab);
+            // Keep the last good data on screen; only a tab that has
+            // never loaded successfully stays in its error state.
+            if (!Array.isArray(state[tab])) state[tab] = null;
+          });
+        });
+        Promise.all(jobs).then(function () {
+          loading = false;
+          btn.classList.remove("loading");
+          var now = new Date();
+          var hh = String(now.getHours()).padStart(2, "0"), mm = String(now.getMinutes()).padStart(2, "0");
+          var label = document.getElementById("updatedLabel");
+          if (!failed.length) {
+            lastOkTime = hh + ":" + mm;
+            label.textContent = "Data from the Sheet · updated " + lastOkTime + " · auto-refreshes every 5 min";
+          } else if (lastOkTime) {
+            label.textContent = "Refresh failed for " + failed.join(", ") + " — showing last good data from " + lastOkTime;
+          } else {
+            label.textContent = "Could not reach the Sheet (" + failed.join(", ") + ") · " + hh + ":" + mm;
+          }
+          renderAll();
+        });
+      }
+
+      (function init() {
+        var now = new Date();
+        var dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+        document.getElementById("todayLabel").textContent =
+          dayNames[now.getDay()] + ", " + fmtDate(now);
+        document.getElementById("refreshBtn").addEventListener("click", loadAll);
+        loadAll();
+        // Re-read the Sheet every 5 minutes so edits appear without a reload.
+        setInterval(loadAll, 5 * 60 * 1000);
+      })();
+    </script>
+  </body>
+</html>
