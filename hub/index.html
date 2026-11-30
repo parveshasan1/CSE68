@@ -212,6 +212,24 @@
       .dl .when .left.gone { color: var(--ink-3); font-weight: 500; }
 
       /* Resources */
+      .portal-card {
+        display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+        background: var(--green-deep); color: #eaf4ee;
+        border-radius: 12px; padding: 18px 20px; margin-bottom: 14px;
+        box-shadow: var(--shadow);
+      }
+      .portal-card .portal-text { flex: 1 1 260px; }
+      .portal-card h3 { margin: 0 0 3px; font-family: "Archivo", sans-serif; font-size: 18px; font-weight: 700; }
+      .portal-card p { margin: 0; color: #a9cbb9; font-size: 14px; }
+      .portal-card .portal-btn {
+        display: inline-flex; align-items: center; gap: 7px;
+        background: #eaf4ee; color: var(--green-deep);
+        font-size: 14px; font-weight: 700;
+        text-decoration: none;
+        padding: 10px 18px; border-radius: 8px;
+        min-height: 42px; white-space: nowrap;
+      }
+      .portal-card .portal-btn:hover { background: #ffffff; }
       .res-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
       .res {
         background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
@@ -319,6 +337,13 @@
 
       <section id="resources">
         <div class="sec-head"><h2>Resource Library</h2><span class="hint" id="resourceCount"></span></div>
+        <div class="portal-card">
+          <div class="portal-text">
+            <h3>All Study Materials</h3>
+            <p>The full materials library for every course — browse all slides, notes and files in one place, with search.</p>
+          </div>
+          <a class="portal-btn" href="https://parveshasan1.github.io/CSE68/" target="_blank" rel="noopener">Open All Study Materials ↗</a>
+        </div>
         <div id="resourceBody"><div class="skeleton"><div class="skel"></div><div class="skel"></div></div></div>
       </section>
 
