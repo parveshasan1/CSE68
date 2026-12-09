@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Parves Hasan — Personal Portfolio</title>
+<meta name="description" content="Portfolio of Parves Hasan, Computer Science and Engineering student at Daffodil International University." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Bengali:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef3f1;
+    --surface:#ffffff;
+    --surface-2:#e2ebe7;
+    --ink:#10201c;
+    --muted:#4d625c;
+    --line:#c9d8d2;
+    --teal:#0b6e5d;
+    --teal-strong:#084f43;
+    --teal-soft:#d7ebe4;
+    --amber:#d98a1f;
+    --amber-soft:#f7e6c8;
+    --hero-bg:#0d2b26;
+    --hero-ink:#f2f7f4;
+    --hero-muted:#b9d2ca;
+    --shadow:0 18px 45px rgba(13,43,38,.14);
+    --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0b1412;
+      --surface:#13201c;
+      --surface-2:#1a2b26;
+      --ink:#edf5f1;
+      --muted:#a9bfb7;
+      --line:#2a3f38;
+      --teal:#3ec9ab;
+      --teal-strong:#7fe0c8;
+      --teal-soft:#17362e;
+      --amber:#f0b35c;
+      --amber-soft:#3a2c14;
+      --hero-bg:#081d19;
+      --hero-ink:#f2f7f4;
+      --hero-muted:#a9c8be;
+      --shadow:0 18px 45px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px;
+    line-height:1.65;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  a{color:var(--teal-strong)}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
+  .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+  @media (max-width:560px){.wrap{width:calc(100% - 32px)}}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:
+      radial-gradient(560px 320px at 88% -10%, rgba(62,201,171,.28), transparent 65%),
+      radial-gradient(420px 280px at -10% 110%, rgba(217,138,31,.20), transparent 60%),
+      var(--hero-bg);
+    color:var(--hero-ink);
+    overflow:hidden;
+  }
+  .hero-inner{padding:28px 0 64px}
+  .topnav{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    padding:6px 0 34px;
+  }
+  .topnav .mark{
+    font-family:"Sora",sans-serif;font-weight:800;font-size:1.05rem;letter-spacing:.01em;
+    color:var(--hero-ink);text-decoration:none;display:inline-flex;align-items:center;gap:10px;min-height:36px;
+  }
+  .mark-badge{
+    width:36px;height:36px;border-radius:11px;flex:none;
+    background:var(--amber);color:#231603;
+    display:grid;place-items:center;font-size:.82rem;font-weight:800;
+  }
+  .navlinks{display:flex;gap:4px;flex-wrap:wrap}
+  .navlinks a{
+    color:var(--hero-muted);text-decoration:none;font-weight:600;font-size:.95rem;
+    padding:8px 12px;border-radius:999px;min-height:36px;display:inline-flex;align-items:center;
+  }
+  .navlinks a:hover{color:var(--hero-ink);background:rgba(255,255,255,.08)}
+
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);gap:44px;align-items:center}
+  @media (max-width:860px){.hero-grid{grid-template-columns:1fr;gap:34px}}
+  .salam{font-family:"IBM Plex Mono",monospace;font-size:.92rem;color:var(--amber);margin:0 0 14px}
+  h1{
+    font-family:"Sora",sans-serif;font-weight:800;
+    font-size:clamp(2.6rem,7vw,4.6rem);line-height:1.04;letter-spacing:-.02em;
+    margin:0 0 10px;
+  }
+  .bn-name{font-family:"Noto Sans Bengali",sans-serif;font-size:clamp(1.15rem,2.6vw,1.5rem);color:var(--hero-muted);margin:0 0 20px}
+  .lede{font-size:clamp(1.05rem,2.4vw,1.28rem);line-height:1.6;color:var(--hero-muted);max-width:34em;margin:0 0 28px}
+  .lede strong{color:var(--hero-ink)}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;min-height:48px;
+    padding:12px 22px;border-radius:999px;font-weight:700;font-size:1rem;
+    text-decoration:none;border:2px solid transparent;cursor:pointer;
+    font-family:inherit;transition:transform .15s ease,background .15s ease;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--amber);color:#231603}
+  .btn-primary:hover{background:#eda63f}
+  .btn-ghost{background:transparent;color:var(--hero-ink);border-color:rgba(255,255,255,.35)}
+  .btn-ghost:hover{border-color:rgba(255,255,255,.7)}
+  .btn-teal{background:var(--teal);color:#fff}
+  @media (prefers-color-scheme: dark){.btn-teal{color:#06231c}}
+  .btn-teal:hover{filter:brightness(1.08)}
+
+  .profile-card{
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.16);
+    border-radius:24px;padding:26px;
+    backdrop-filter:blur(4px);
+  }
+  .monogram{
+    width:88px;height:88px;border-radius:24px;margin-bottom:18px;
+    background:linear-gradient(140deg,#12836d,#0b4f43);
+    border:1px solid rgba(255,255,255,.25);
+    display:grid;place-items:center;
+    font-family:"Sora",sans-serif;font-weight:800;font-size:2rem;color:#fff;letter-spacing:.02em;
+  }
+  .profile-card h2{font-family:"Sora",sans-serif;font-size:1.25rem;margin:0 0 4px}
+  .profile-card .role{color:var(--hero-muted);margin:0 0 18px;font-size:.98rem}
+  .fact-list{list-style:none;margin:0;padding:0;display:grid;gap:0}
+  .fact-list li{
+    display:flex;justify-content:space-between;gap:16px;padding:11px 0;
+    border-top:1px solid rgba(255,255,255,.14);font-size:.95rem;
+  }
+  .fact-list .k{color:var(--hero-muted)}
+  .fact-list .v{font-weight:700;text-align:right}
+
+  /* ---------- Sections ---------- */
+  section{padding:64px 0 8px}
+  .section-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+  .section-head h2{
+    font-family:"Sora",sans-serif;font-weight:800;letter-spacing:-.015em;
+    font-size:clamp(1.7rem,4vw,2.3rem);margin:0;
+  }
+  .section-head .num{font-family:"IBM Plex Mono",monospace;color:var(--teal);font-size:1rem}
+  .section-sub{color:var(--muted);max-width:44em;margin:0 0 30px}
+
+  .about-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,.7fr);gap:36px;align-items:start}
+  @media (max-width:860px){.about-grid{grid-template-columns:1fr}}
+  .about-grid p{margin:0 0 16px}
+  .about-grid p:last-child{margin-bottom:0}
+  .now-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px;box-shadow:var(--shadow);
+  }
+  .now-card h3{font-family:"Sora",sans-serif;margin:0 0 14px;font-size:1.08rem}
+  .now-card ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .now-card li{display:flex;gap:10px;align-items:flex-start}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--amber);flex:none;margin-top:9px}
+
+  /* ---------- Projects ---------- */
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 26px}
+  .filter-btn{
+    font-family:inherit;font-weight:700;font-size:.95rem;cursor:pointer;
+    padding:9px 18px;border-radius:999px;min-height:40px;
+    background:var(--surface);color:var(--ink);border:1.5px solid var(--line);
+  }
+  .filter-btn:hover{border-color:var(--teal)}
+  .filter-btn[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+  @media (prefers-color-scheme: dark){.filter-btn[aria-pressed="true"]{color:#06231c}}
+
+  .project-list{display:grid;gap:22px}
+  .project{
+    background:var(--surface);border:1px solid var(--line);border-radius:24px;
+    padding:28px;box-shadow:var(--shadow);
+    display:grid;grid-template-columns:minmax(0,1.25fr) minmax(240px,.75fr);gap:32px;align-items:center;
+  }
+  @media (max-width:820px){.project{grid-template-columns:1fr;padding:24px;gap:22px}}
+  .project[hidden]{display:none}
+  .project .kind{
+    display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.8rem;
+    background:var(--teal-soft);color:var(--teal-strong);
+    padding:4px 12px;border-radius:999px;margin-bottom:12px;
+  }
+  .project h3{font-family:"Sora",sans-serif;font-size:clamp(1.3rem,3vw,1.65rem);line-height:1.25;margin:0 0 10px}
+  .project p{color:var(--muted);margin:0 0 16px}
+  .project p strong{color:var(--ink)}
+  .tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0}
+  .tags li{
+    font-size:.85rem;font-weight:600;background:var(--surface-2);
+    border:1px solid var(--line);border-radius:999px;padding:4px 12px;
+  }
+  .project-link{font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 2px}
+  .project-link:hover{text-decoration:underline}
+  .diagram{
+    background:var(--surface-2);border:1px solid var(--line);border-radius:18px;
+    padding:18px;display:grid;place-items:center;
+  }
+  .diagram svg{width:100%;max-width:340px;height:auto;display:block}
+  .diagram figcaption{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--muted);text-align:center;margin-top:10px}
+  figure.diagram{margin:0}
+
+  /* ---------- Skills ---------- */
+  .skill-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+  @media (max-width:720px){.skill-grid{grid-template-columns:1fr}}
+  .skill-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .skill-card h3{font-family:"Sora",sans-serif;font-size:1.08rem;margin:0 0 6px;display:flex;align-items:center;gap:10px}
+  .skill-card h3 svg{flex:none;color:var(--teal)}
+  .skill-card p{color:var(--muted);margin:0 0 16px;font-size:.97rem}
+  .chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
+  .chips li{font-size:.88rem;font-weight:600;background:var(--teal-soft);color:var(--teal-strong);border-radius:8px;padding:5px 11px}
+
+  /* ---------- Journey ---------- */
+  .journey{list-style:none;margin:0;padding:0;position:relative}
+  .journey::before{
+    content:"";position:absolute;left:11px;top:10px;bottom:10px;width:2px;background:var(--line);
+  }
+  .journey li{position:relative;padding:0 0 30px 48px}
+  .journey li:last-child{padding-bottom:4px}
+  .journey .node{
+    position:absolute;left:2px;top:6px;width:20px;height:20px;border-radius:50%;
+    background:var(--bg);border:3px solid var(--teal);z-index:1;
+  }
+  .journey li.current .node{background:var(--amber);border-color:var(--amber)}
+  .journey h3{font-family:"Sora",sans-serif;font-size:1.12rem;margin:0 0 4px}
+  .journey .where{font-family:"IBM Plex Mono",monospace;font-size:.85rem;color:var(--teal);margin:0 0 6px}
+  .journey p{color:var(--muted);margin:0;max-width:42em}
+
+  /* ---------- Beyond ---------- */
+  .beyond-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+  @media (max-width:900px){.beyond-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:480px){.beyond-grid{grid-template-columns:1fr}}
+  .beyond-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .beyond-card svg{color:var(--teal);margin-bottom:12px}
+  .beyond-card h3{font-family:"Sora",sans-serif;font-size:1.02rem;margin:0 0 6px}
+  .beyond-card p{color:var(--muted);font-size:.94rem;margin:0}
+
+  /* ---------- Contact / footer ---------- */
+  .contact{
+    margin:64px 0 0;background:var(--hero-bg);color:var(--hero-ink);
+    border-radius:28px;padding:44px;
+    background-image:radial-gradient(480px 260px at 100% 0%, rgba(62,201,171,.25), transparent 65%);
+  }
+  @media (max-width:640px){.contact{padding:30px 24px}}
+  .contact h2{font-family:"Sora",sans-serif;font-size:clamp(1.6rem,4vw,2.2rem);margin:0 0 12px;letter-spacing:-.015em}
+  .contact p{color:var(--hero-muted);max-width:40em;margin:0 0 26px}
+  footer{padding:36px 0 44px;color:var(--muted);font-size:.92rem}
+  .footer-inner{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .footer-inner .bn{font-family:"Noto Sans Bengali",sans-serif}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <nav class="topnav" aria-label="Page sections">
+      <a class="mark" href="#top"><span class="mark-badge" aria-hidden="true">PH</span>Parves Hasan</a>
+      <div class="navlinks">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#journey">Journey</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <div class="hero-grid" id="top">
+      <div>
+        <p class="salam">Assalamu alaikum, I&rsquo;m</p>
+        <h1>Parves Hasan</h1>
+        <p class="bn-name" lang="bn">পারভেজ হাসান</p>
+        <p class="lede">
+          A <strong>Computer Science &amp; Engineering student</strong> at Daffodil International
+          University, <strong>Class Representative of section 68_F</strong>, and co-owner of
+          <strong>Dream Event Planners</strong> in Gazipur. I like building things that solve
+          everyday problems — from a room that cools itself to tools that keep a whole class organised.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#projects">See my projects</a>
+          <a class="btn btn-ghost" href="#about">About me</a>
+        </div>
+      </div>
+
+      <aside class="profile-card" aria-label="Quick facts">
+        <div class="monogram" aria-hidden="true">PH</div>
+        <h2>Parves Hasan</h2>
+        <p class="role">CSE student &middot; Class Representative &middot; Event planner</p>
+        <ul class="fact-list">
+          <li><span class="k">University</span><span class="v">Daffodil International University</span></li>
+          <li><span class="k">Department</span><span class="v">CSE, section 68_F</span></li>
+          <li><span class="k">Based in</span><span class="v">Ashulia, Dhaka</span></li>
+          <li><span class="k">Roots</span><span class="v">Bhawal Mirzapur, Gazipur</span></li>
+          <li><span class="k">Business</span><span class="v">Dream Event Planners</span></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="about" aria-labelledby="about-h">
+    <div class="section-head"><span class="num">01</span><h2 id="about-h">About me</h2></div>
+    <p class="section-sub">A student by day, a class representative around the clock, and an event planner back home in Gazipur.</p>
+    <div class="about-grid">
+      <div>
+        <p>
+          I study Computer Science &amp; Engineering at <strong>Daffodil International University</strong>
+          and live in the university dorm in Ashulia. On university records I also go by
+          <strong>Harun-Or-Rashid</strong>. Before DIU, I completed my HSC at Milestone College with a GPA of 5.00.
+        </p>
+        <p>
+          As <strong>Class Representative of section 68_F</strong>, I coordinate between my classmates and
+          teachers — notices, routines, deadlines and everything in between. That role pushed me to build
+          the CSE 68_F Hub so the whole section can find what it needs in one place.
+        </p>
+        <p>
+          Outside campus, I co-own <strong>Dream Event Planners</strong> near Bhawal Mirzapur in Gazipur,
+          working on event management, lighting and decoration. Running events taught me the same lesson
+          as programming: plan carefully, then stay calm when something changes at the last minute.
+        </p>
+      </div>
+      <aside class="now-card" aria-label="What I am doing now">
+        <h3>Right now</h3>
+        <ul>
+          <li><span class="dot" aria-hidden="true"></span><span>Studying CSE at DIU — digital logic, data communication, theory of computation, and systems analysis &amp; design.</span></li>
+          <li><span class="dot" aria-hidden="true"></span><span>Representing section 68_F as Class Representative.</span></li>
+          <li><span class="dot" aria-hidden="true"></span><span>Building hardware and software projects with my lab team.</span></li>
+          <li><span class="dot" aria-hidden="true"></span><span>Co-running Dream Event Planners in Gazipur.</span></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section id="projects" aria-labelledby="projects-h">
+    <div class="section-head"><span class="num">02</span><h2 id="projects-h">Projects</h2></div>
+    <p class="section-sub">Work from my courses and my section — hardware, a design concept, and a live website.</p>
+
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All projects</button>
+      <button type="button" class="filter-btn" data-filter="hardware" aria-pressed="false">Hardware</button>
+      <button type="button" class="filter-btn" data-filter="software" aria-pressed="false">Software</button>
+      <button type="button" class="filter-btn" data-filter="concept" aria-pressed="false">Design concept</button>
+    </div>
+
+    <div class="project-list">
+      <article class="project" data-kind="hardware">
+        <div>
+          <span class="kind">Hardware &middot; Digital Logic Design Lab</span>
+          <h3>Smart Climate-Controlled Room with Binary Security</h3>
+          <p>
+            A room model that <strong>unlocks with a 4-bit passcode and cools itself</strong>. An Arduino Uno
+            reads temperature and humidity from a DHT11 sensor and shows live status on a 16&times;2 I2C LCD.
+            Enter the correct code on the DIP switch and the system unlocks — then the fan runs only when the
+            room is <strong>28&deg;C or hotter</strong>, so power is never wasted on an empty, locked room.
+            A wrong code keeps the system off, with a red LED and buzzer warning.
+          </p>
+          <ul class="tags">
+            <li>Arduino Uno R3</li><li>DHT11 sensor</li><li>I2C LCD</li><li>Relay fan control</li><li>Binary passcode</li>
+          </ul>
+        </div>
+        <figure class="diagram">
+          <svg viewBox="0 0 320 210" role="img" aria-label="Diagram of the smart room: a fan, temperature display and passcode switch inside a room outline">
+            <rect x="30" y="25" width="260" height="160" rx="10" fill="none" stroke="var(--teal)" stroke-width="3"/>
+            <line x1="30" y1="185" x2="290" y2="185" stroke="var(--teal)" stroke-width="3"/>
+            <g stroke="var(--ink)" stroke-width="2.5" fill="none" stroke-linecap="round">
+              <circle cx="95" cy="85" r="34"/>
+              <path d="M95 85 L95 58 M95 85 L118 98 M95 85 L72 98"/>
+            </g>
+            <circle cx="95" cy="85" r="6" fill="var(--amber)"/>
+            <rect x="165" y="52" width="96" height="44" rx="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.5"/>
+            <text x="213" y="72" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="var(--ink)">T:29.0C</text>
+            <text x="213" y="90" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--teal)">Unlock | Fan:ON</text>
+            <g>
+              <rect x="168" y="122" width="16" height="34" rx="4" fill="var(--teal)"/>
+              <rect x="192" y="122" width="16" height="34" rx="4" fill="none" stroke="var(--ink)" stroke-width="2"/>
+              <rect x="216" y="122" width="16" height="34" rx="4" fill="var(--teal)"/>
+              <rect x="240" y="122" width="16" height="34" rx="4" fill="var(--teal)"/>
+            </g>
+            <circle cx="70" cy="150" r="8" fill="#2e9e5b"/>
+            <circle cx="98" cy="150" r="8" fill="none" stroke="var(--muted)" stroke-width="2"/>
+          </svg>
+          <figcaption>Passcode in &rarr; unlocked &rarr; fan above 28&deg;C</figcaption>
+        </figure>
+      </article>
+
+      <article class="project" data-kind="software">
+        <div>
+          <span class="kind">Software &middot; Live website</span>
+          <h3>CSE 68_F Hub</h3>
+          <p>
+            One page for my whole section: <strong>notices, class routine, deadlines, study resources and
+            member information</strong>, kept up to date from a shared data sheet. I built it as Class
+            Representative so nobody has to dig through chat history to find a slide folder or a deadline.
+          </p>
+          <ul class="tags">
+            <li>HTML &amp; CSS</li><li>JavaScript</li><li>GitHub Pages</li><li>Google Sheets data</li>
+          </ul>
+          <a class="project-link" href="https://parveshasan1.github.io/CSE68/hub/" target="_blank" rel="noopener">
+            Visit the live Hub
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </a>
+        </div>
+        <figure class="diagram">
+          <svg viewBox="0 0 320 210" role="img" aria-label="Diagram of the CSE 68_F Hub website window with notice, routine and deadline rows">
+            <rect x="35" y="30" width="250" height="150" rx="12" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.5"/>
+            <line x1="35" y1="62" x2="285" y2="62" stroke="var(--line)" stroke-width="2"/>
+            <circle cx="55" cy="46" r="5" fill="var(--amber)"/>
+            <circle cx="73" cy="46" r="5" fill="var(--teal)"/>
+            <circle cx="91" cy="46" r="5" fill="var(--line)"/>
+            <rect x="55" y="80" width="120" height="14" rx="7" fill="var(--teal)"/>
+            <rect x="55" y="108" width="210" height="11" rx="5.5" fill="var(--line)"/>
+            <rect x="55" y="130" width="180" height="11" rx="5.5" fill="var(--line)"/>
+            <rect x="55" y="152" width="95" height="11" rx="5.5" fill="var(--amber)"/>
+          </svg>
+          <figcaption>Notices &middot; Routine &middot; Deadlines &middot; Resources</figcaption>
+        </figure>
+      </article>
+
+      <article class="project" data-kind="concept">
+        <div>
+          <span class="kind">Design concept &middot; Systems Analysis &amp; Design</span>
+          <h3>AI-Driven Urban Traffic Optimization</h3>
+          <p>
+            A poster presentation concept for smarter city traffic, built with my team around a simple flow:
+            <strong>Sense &rarr; Predict &rarr; Optimize &rarr; Guide</strong>. Sensors read the road, a model
+            predicts congestion before it forms, signal timing adapts, and drivers get guided to clearer routes.
+          </p>
+          <ul class="tags">
+            <li>System design</li><li>AI concept</li><li>Poster presentation</li><li>Team project</li>
+          </ul>
+        </div>
+        <figure class="diagram">
+          <svg viewBox="0 0 320 210" role="img" aria-label="Diagram of a road intersection with traffic lights">
+            <rect x="135" y="15" width="50" height="180" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
+            <rect x="35" y="80" width="250" height="50" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
+            <line x1="160" y1="15" x2="160" y2="72" stroke="var(--amber)" stroke-width="3" stroke-dasharray="8 7"/>
+            <line x1="160" y1="138" x2="160" y2="195" stroke="var(--amber)" stroke-width="3" stroke-dasharray="8 7"/>
+            <line x1="35" y1="105" x2="127" y2="105" stroke="var(--amber)" stroke-width="3" stroke-dasharray="8 7"/>
+            <line x1="193" y1="105" x2="285" y2="105" stroke="var(--amber)" stroke-width="3" stroke-dasharray="8 7"/>
+            <g>
+              <rect x="196" y="34" width="26" height="62" rx="8" fill="var(--ink)"/>
+              <circle cx="209" cy="48" r="7" fill="#c0392b" opacity=".45"/>
+              <circle cx="209" cy="65" r="7" fill="var(--amber)" opacity=".45"/>
+              <circle cx="209" cy="82" r="7" fill="#2e9e5b"/>
+            </g>
+            <rect x="148" y="150" width="24" height="38" rx="7" fill="var(--teal)"/>
+            <rect x="62" y="93" width="38" height="24" rx="7" fill="var(--amber)"/>
+          </svg>
+          <figcaption>Sense &rarr; Predict &rarr; Optimize &rarr; Guide</figcaption>
+        </figure>
+      </article>
+    </div>
+    <p id="filter-status" class="section-sub" style="margin:18px 0 0" aria-live="polite"></p>
+  </section>
+
+  <section id="skills" aria-labelledby="skills-h">
+    <div class="section-head"><span class="num">03</span><h2 id="skills-h">Skills &amp; tools</h2></div>
+    <p class="section-sub">What I work with in class, in the lab, and at events.</p>
+    <div class="skill-grid">
+      <div class="skill-card">
+        <h3>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg>
+          Programming
+        </h3>
+        <p>Clean, beginner-friendly code — the way I like to write it and read it.</p>
+        <ul class="chips"><li>C</li><li>C++</li><li>Java</li><li>HTML &amp; CSS</li><li>JavaScript</li></ul>
+      </div>
+      <div class="skill-card">
+        <h3>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
+          Hardware &amp; lab
+        </h3>
+        <p>From breadboard wiring to firmware — built and tested with my lab team.</p>
+        <ul class="chips"><li>Arduino Uno</li><li>DHT11</li><li>I2C LCD</li><li>Digital logic</li><li>Cisco Packet Tracer</li></ul>
+      </div>
+      <div class="skill-card">
+        <h3>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+          Everyday tools
+        </h3>
+        <p>My setup runs on Ubuntu, and I publish section resources through GitHub.</p>
+        <ul class="chips"><li>Ubuntu</li><li>VS Code</li><li>Code::Blocks</li><li>NetBeans</li><li>GitHub</li><li>Canva</li></ul>
+      </div>
+      <div class="skill-card">
+        <h3>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5M16 5.2a3.5 3.5 0 0 1 0 5.9M18.5 15.4c1.6.7 2.7 2.2 3.1 4.6"/></svg>
+          Leadership &amp; events
+        </h3>
+        <p>Coordinating a section of classmates and running events back home.</p>
+        <ul class="chips"><li>Class Representative</li><li>Event management</li><li>Lighting &amp; decoration</li><li>Team coordination</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="journey" aria-labelledby="journey-h">
+    <div class="section-head"><span class="num">04</span><h2 id="journey-h">My journey</h2></div>
+    <p class="section-sub">From Milestone College to DIU, and from Gazipur events to section leadership.</p>
+    <ol class="journey">
+      <li>
+        <span class="node" aria-hidden="true"></span>
+        <h3>Higher Secondary Certificate</h3>
+        <p class="where">Milestone College</p>
+        <p>Completed my HSC with a GPA of 5.00 — the result that opened the door to studying CSE.</p>
+      </li>
+      <li>
+        <span class="node" aria-hidden="true"></span>
+        <h3>Co-owner, Dream Event Planners</h3>
+        <p class="where">Bhawal Mirzapur, Gazipur</p>
+        <p>Co-running an event management business — lighting, decoration and full event planning near home in Gazipur.</p>
+      </li>
+      <li>
+        <span class="node" aria-hidden="true"></span>
+        <h3>BSc in Computer Science &amp; Engineering</h3>
+        <p class="where">Daffodil International University, Ashulia</p>
+        <p>Studying CSE in section 68_F — digital logic design, data communication, theory of computation, and systems analysis &amp; design, with hands-on lab projects each semester.</p>
+      </li>
+      <li class="current">
+        <span class="node" aria-hidden="true"></span>
+        <h3>Class Representative, section 68_F</h3>
+        <p class="where">DIU CSE &middot; now</p>
+        <p>Representing my section, keeping everyone updated, and building tools like the CSE 68_F Hub to make class life easier.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="beyond" aria-labelledby="beyond-h">
+    <div class="section-head"><span class="num">05</span><h2 id="beyond-h">Beyond the classroom</h2></div>
+    <p class="section-sub">The things that fill the rest of my day.</p>
+    <div class="beyond-grid">
+      <div class="beyond-card">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-8"/><path d="M12 13C12 9 9 6 5 6c0 4 3 7 7 7zM12 11c0-4 3-7 7-7 0 4-3 7-7 7z"/></svg>
+        <h3>Indoor plants</h3>
+        <p>A Kamini bonsai, money plant and neon pothos keep my corner of the dorm green.</p>
+      </div>
+      <div class="beyond-card">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7l3 2.2-1.1 3.6h-3.8L9 9.2zM12 3v4M20.5 9.5L15 9.2M17 18.5l-2.1-5.7M7 18.5l2.1-5.7M3.5 9.5L9 9.2"/></svg>
+        <h3>Football</h3>
+        <p>Night football with friends, and a loyal Argentina supporter when the national team plays.</p>
+      </div>
+      <div class="beyond-card">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+        <h3>Photography</h3>
+        <p>Smartphone photography — capturing campus, events and everyday moments around Dhaka and Gazipur.</p>
+      </div>
+      <div class="beyond-card">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>
+        <h3>Reading</h3>
+        <p>Bengali and English fiction, plus a personal diary to end the day.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="contact" id="contact">
+    <h2>Let&rsquo;s build something together</h2>
+    <p>
+      Whether it is a class project, a section initiative, or an event in Gazipur that needs planning,
+      lighting and decoration — I am glad to talk. Start with the Hub I maintain for my section,
+      or find me around the DIU campus in Ashulia.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://parveshasan1.github.io/CSE68/hub/" target="_blank" rel="noopener">Visit the CSE 68_F Hub</a>
+      <a class="btn btn-ghost" href="#projects">Back to projects</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <span>Parves Hasan &middot; <span class="bn" lang="bn">পারভেজ হাসান</span></span>
+      <span>CSE, Daffodil International University &middot; Ashulia, Dhaka</span>
+    </div>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var buttons = document.querySelectorAll(".filter-btn");
+  var projects = document.querySelectorAll(".project");
+  var status = document.getElementById("filter-status");
+  var labels = { all: "all projects", hardware: "hardware projects", software: "software projects", concept: "design concepts" };
+
+  buttons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var filter = btn.getAttribute("data-filter");
+      buttons.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+      var shown = 0;
+      projects.forEach(function (card) {
+        var match = filter === "all" || card.getAttribute("data-kind") === filter;
+        card.hidden = !match;
+        if (match) shown++;
+      });
+      status.textContent = "Showing " + shown + (shown === 1 ? " project" : " projects") + " — " + labels[filter] + ".";
+    });
+  });
+})();
+</script>
+</body>
+</html>
