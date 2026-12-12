@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Graduation Eligibility Verification & Degree Issuance System — DIU CSE</title>
+<style>
+  :root{
+    --navy:#123a6d; --navy2:#0c2a52; --teal:#0e7c86; --gold:#c9a227;
+    --bg:#f2f5f9; --card:#ffffff; --ink:#1c2733; --muted:#64748b;
+    --ok:#15803d; --bad:#b91c1c; --warn:#b45309; --line:#dbe4ee;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:"Segoe UI",Calibri,Arial,sans-serif; background:var(--bg); color:var(--ink);}
+  header{background:linear-gradient(135deg,var(--navy2),var(--navy) 55%,var(--teal)); color:#fff; padding:26px 20px 0;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 16px;}
+  .dept{font-size:13px; letter-spacing:2px; text-transform:uppercase; opacity:.85;}
+  h1{font-size:28px; line-height:1.25; margin:6px 0 4px;}
+  .sub{opacity:.9; font-size:15px; margin-bottom:18px;}
+  nav{display:flex; gap:6px; flex-wrap:wrap;}
+  nav button{background:rgba(255,255,255,.14); color:#fff; border:none; padding:10px 16px;
+    border-radius:10px 10px 0 0; cursor:pointer; font-size:14.5px; font-weight:600;}
+  nav button.active{background:var(--bg); color:var(--navy);}
+  main{padding:24px 0 50px;}
+  .tab{display:none;} .tab.active{display:block;}
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px;}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px;
+    box-shadow:0 2px 10px rgba(18,58,109,.06);}
+  .card h3{color:var(--navy); margin-bottom:8px; font-size:17px;}
+  .card p{color:var(--muted); font-size:14.5px; line-height:1.55;}
+  h2{color:var(--navy); margin:6px 0 14px; font-size:22px;}
+  .steps{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:16px 0;}
+  .step{background:#fff; border:1px solid var(--line); border-top:4px solid var(--teal);
+    border-radius:12px; padding:14px; font-size:13.5px;}
+  .step b{display:block; color:var(--navy); margin-bottom:4px; font-size:14px;}
+  .step .n{display:inline-block; background:var(--navy); color:#fff; width:22px; height:22px;
+    border-radius:50%; text-align:center; line-height:22px; font-size:12px; margin-bottom:6px;}
+  label{display:block; font-size:13.5px; font-weight:600; color:var(--navy); margin:12px 0 5px;}
+  select,input{width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:9px; font-size:15px; background:#fff;}
+  .btn{background:var(--navy); color:#fff; border:none; padding:11px 20px; border-radius:9px;
+    font-size:15px; font-weight:600; cursor:pointer; margin-top:16px;}
+  .btn:hover{background:var(--teal);}
+  .btn.gold{background:var(--gold); color:#231a00;}
+  .btn.ghost{background:#fff; color:var(--navy); border:1.5px solid var(--navy);}
+  .btn.small{padding:7px 13px; font-size:13.5px; margin-top:0;}
+  table{width:100%; border-collapse:collapse; font-size:14.5px; margin-top:10px;}
+  th{background:#e8eff7; color:var(--navy); text-align:left; padding:10px; border:1px solid var(--line);}
+  td{padding:10px; border:1px solid var(--line); vertical-align:top;}
+  .badge{display:inline-block; padding:3px 10px; border-radius:20px; font-size:12.5px; font-weight:700;}
+  .b-ok{background:#dcfce7; color:var(--ok);} .b-bad{background:#fee2e2; color:var(--bad);}
+  .b-warn{background:#fef3c7; color:var(--warn);} .b-info{background:#dbeafe; color:var(--navy);}
+  .check{display:flex; justify-content:space-between; padding:10px 4px; border-bottom:1px dashed var(--line); font-size:15px;}
+  .check:last-child{border-bottom:none;}
+  .pass{color:var(--ok); font-weight:700;} .fail{color:var(--bad); font-weight:700;}
+  .result{margin-top:16px; padding:16px; border-radius:12px; font-size:16px; font-weight:700; text-align:center;}
+  .r-ok{background:#dcfce7; color:var(--ok);} .r-bad{background:#fee2e2; color:var(--bad);}
+  .r-warn{background:#fef3c7; color:var(--warn);}
+  .timeline{margin-top:14px;}
+  .tl{display:flex; gap:12px; padding:9px 0; border-bottom:1px dashed var(--line); font-size:14.5px;}
+  .tl:last-child{border-bottom:none;}
+  .dot{flex:0 0 14px; width:14px; height:14px; border-radius:50%; margin-top:3px; background:#cbd5e1;}
+  .dot.done{background:var(--ok);} .dot.now{background:var(--gold);}
+  .cert{border:3px double var(--gold); border-radius:8px; padding:34px 26px; text-align:center;
+    background:linear-gradient(180deg,#fffdf4,#fff); margin-top:16px;}
+  .cert .uni{font-size:13px; letter-spacing:2.5px; text-transform:uppercase; color:var(--muted);}
+  .cert h3{font-size:26px; color:var(--navy); margin:8px 0; font-family:Georgia,serif;}
+  .cert .name{font-size:24px; font-weight:700; color:var(--ink); margin:10px 0 2px;}
+  .cert .meta{color:var(--muted); font-size:14px; line-height:1.7;}
+  .cert .no{margin-top:14px; font-weight:700; color:var(--teal); letter-spacing:1px;}
+  .note{font-size:13px; color:var(--muted); margin-top:14px; line-height:1.6;}
+  footer{background:var(--navy2); color:#cbd5e1; padding:22px 0; font-size:13.5px; text-align:center; line-height:1.8;}
+  .two{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  @media(max-width:760px){.two{grid-template-columns:1fr;} h1{font-size:22px;}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="dept">Daffodil International University · Dept. of CSE</div>
+    <h1>Graduation Eligibility Verification<br>&amp; Degree Issuance System</h1>
+    <div class="sub">System Analysis &amp; Design (CSE227) Course Project · Group 05 · Live Demo</div>
+    <nav>
+      <button class="active" onclick="showTab('home',this)">Home</button>
+      <button onclick="showTab('student',this)">Student Portal</button>
+      <button onclick="showTab('track',this)">Track Application</button>
+      <button onclick="showTab('office',this)">Office / Approval</button>
+      <button onclick="showTab('verify',this)">Verify Certificate</button>
+      <button onclick="showTab('team',this)">Project Team</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- HOME -->
+<section id="home" class="tab active">
+  <h2>One system from application to degree issuance</h2>
+  <p style="color:var(--muted);line-height:1.65;max-width:820px">
+    This proposed system helps authorized university offices review a student's academic record,
+    check graduation requirements, record clearances, make an eligibility decision, obtain required
+    approvals and issue a degree certificate — with status tracking and a full audit trail.</p>
+
+  <div class="steps">
+    <div class="step"><span class="n">1</span><b>Apply</b>Student logs in and submits graduation application.</div>
+    <div class="step"><span class="n">2</span><b>Academic Check</b>Credits, courses, grades &amp; CGPA validated against curriculum rules.</div>
+    <div class="step"><span class="n">3</span><b>Clearance Check</b>Financial, library &amp; departmental clearances verified.</div>
+    <div class="step"><span class="n">4</span><b>Eligibility Decision</b>Rules engine sets Eligible / Pending / Not Eligible.</div>
+    <div class="step"><span class="n">5</span><b>Approvals</b>Department &amp; examination office review and approve.</div>
+    <div class="step"><span class="n">6</span><b>Degree Issuance</b>Certificate record created with unique number &amp; verification.</div>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h3>🎓 For Students</h3><p>Apply online, see exactly which requirements pass or fail, and track your application at every stage — no repeated office visits.</p></div>
+    <div class="card"><h3>🏛️ For Offices</h3><p>One review queue with academic results, clearance status and decision history, replacing repeated manual checking.</p></div>
+    <div class="card"><h3>🔎 For Verifiers</h3><p>Every issued degree gets a unique certificate number that employers can verify instantly.</p></div>
+    <div class="card"><h3>🛡️ Audit Trail</h3><p>Every check, decision, approval and issuance is recorded — fully traceable and accountable.</p></div>
+  </div>
+
+  <p class="note">⚠️ Demo system: this is a proposed academic project mechanism. Credit requirements, CGPA,
+  clearance rules and fees shown here are configurable demo values and must be confirmed against official
+  university policy for the student's admission batch.</p>
+</section>
+
+<!-- STUDENT -->
+<section id="student" class="tab">
+  <h2>Student Portal — Apply &amp; Check Eligibility</h2>
+  <div class="two">
+    <div class="card">
+      <h3>Graduation Application</h3>
+      <label>Select student (demo records)</label>
+      <select id="studentSel" onchange="loadStudent()"></select>
+      <label>Student ID</label>
+      <input id="fId" readonly>
+      <label>Program</label>
+      <input id="fProg" readonly>
+      <label>Admission Batch</label>
+      <input id="fBatch" readonly>
+      <button class="btn" onclick="checkEligibility()">Check Eligibility &amp; Submit</button>
+      <p class="note">Demo rules: minimum <b>140 credits</b>, minimum <b>CGPA 2.50</b>, all required
+      courses passed, and financial + library clearance completed.</p>
+    </div>
+    <div class="card">
+      <h3>Eligibility Result</h3>
+      <div id="checks"><p style="color:var(--muted)">Select a student and run the eligibility check.</p></div>
+      <div id="resultBox"></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRACK -->
+<section id="track" class="tab">
+  <h2>Track Application</h2>
+  <div class="card">
+    <label>Application ID</label>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <input id="trackId" placeholder="e.g. APP-2026-001" style="flex:1;min-width:200px">
+      <button class="btn" style="margin-top:0" onclick="trackApp()">Track</button>
+    </div>
+    <div id="trackResult"></div>
+    <p class="note">Tip: submit an application from the Student Portal first, or try demo IDs
+    <b>APP-2026-001</b> and <b>APP-2026-002</b>.</p>
+  </div>
+</section>
+
+<!-- OFFICE -->
+<section id="office" class="tab">
+  <h2>Office / Approval Queue</h2>
+  <div class="card">
+    <h3>Applications awaiting review</h3>
+    <div id="queue"></div>
+    <p class="note">Approving an eligible application routes it through Department Recommendation →
+    Examination Office Verification → Degree Issuance, and generates the certificate below.</p>
+  </div>
+  <div id="certArea"></div>
+</section>
+
+<!-- VERIFY -->
+<section id="verify" class="tab">
+  <h2>Verify Certificate</h2>
+  <div class="card">
+    <label>Certificate Number</label>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <input id="certNo" placeholder="e.g. DIU-CSE-2026-0001" style="flex:1;min-width:200px">
+      <button class="btn" style="margin-top:0" onclick="verifyCert()">Verify</button>
+    </div>
+    <div id="verifyResult"></div>
+    <p class="note">Demo certificate: <b>DIU-CSE-2026-0001</b>. Certificates issued from the Office tab
+    can also be verified here.</p>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team" class="tab">
+  <h2>Project Team — Group 05</h2>
+  <div class="card">
+    <table>
+      <tr><th>Member</th><th>Student ID</th><th>Contribution</th></tr>
+      <tr><td>Harun-Or-Rashid</td><td>251-15-006</td><td>System Analysis &amp; Problem Definition</td></tr>
+      <tr><td>Fazle Rabby</td><td>251-15-129</td><td>Use Case Modeling &amp; Requirements Analysis</td></tr>
+      <tr><td>Sanjida Islam</td><td>251-15-281</td><td>Database Design &amp; ERD</td></tr>
+      <tr><td>Ummah Kawser Ananna</td><td>251-15-325</td><td>Graduation Verification Rules &amp; Degree Issuance</td></tr>
+      <tr><td>Nawyaz Ahammed Hridoy</td><td>251-15-139</td><td>UI Design, Testing &amp; Evaluation</td></tr>
+    </table>
+    <p class="note">B.Sc. in Computer Science &amp; Engineering · System Analysis and Design (CSE227) ·
+    Section 68_F · Fall 2026</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Graduation Eligibility Verification &amp; Degree Issuance System — SAD Course Project, Group 05<br>
+  Proposed academic project mechanism · Demo data only · Confirm all policy values with official university rules
+</footer>
+
+<script>
+const RULES = { minCredits: 140, minCgpa: 2.50 };
+
+const STUDENTS = [
+  { name:"Harun-Or-Rashid", id:"251-15-006", program:"B.Sc. in CSE", batch:"251 (Fall 2025)",
+    credits:142, cgpa:3.42, requiredPassed:true,  finance:true,  library:true },
+  { name:"Demo Student — Pending Clearance", id:"251-15-100", program:"B.Sc. in CSE", batch:"251 (Fall 2025)",
+    credits:141, cgpa:3.10, requiredPassed:true,  finance:false, library:true },
+  { name:"Demo Student — Credits Incomplete", id:"251-15-200", program:"B.Sc. in CSE", batch:"251 (Fall 2025)",
+    credits:128, cgpa:2.85, requiredPassed:false, finance:true,  library:true },
+  { name:"Demo Student — Low CGPA", id:"251-15-300", program:"B.Sc. in CSE", batch:"251 (Fall 2025)",
+    credits:140, cgpa:2.31, requiredPassed:true,  finance:true,  library:false },
+];
+
+let applications = JSON.parse(localStorage.getItem("gev_apps") || "null") || [
+  { appId:"APP-2026-001", name:"Demo Graduate A", studentId:"241-15-010", status:"Degree Issued",
+    stage:6, certNo:"DIU-CSE-2026-0001", cgpa:3.65, credits:144 },
+  { appId:"APP-2026-002", name:"Demo Graduate B", studentId:"241-15-020", status:"Examination Office Verification",
+    stage:5, certNo:null, cgpa:3.20, credits:141 },
+];
+let certSeq = 2;
+
+function save(){ localStorage.setItem("gev_apps", JSON.stringify(applications)); }
+
+function showTab(id, btn){
+  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  if(id==="office") renderQueue();
+}
+
+/* ---------- Student portal ---------- */
+const sel = document.getElementById("studentSel");
+STUDENTS.forEach((s,i)=>{ const o=document.createElement("option"); o.value=i; o.textContent=s.name; sel.appendChild(o); });
+
+function loadStudent(){
+  const s = STUDENTS[sel.value];
+  document.getElementById("fId").value = s.id;
+  document.getElementById("fProg").value = s.program;
+  document.getElementById("fBatch").value = s.batch;
+  document.getElementById("checks").innerHTML = '<p style="color:var(--muted)">Press "Check Eligibility &amp; Submit".</p>';
+  document.getElementById("resultBox").innerHTML = "";
+}
+loadStudent();
+
+function evaluate(s){
+  return [
+    { label:`Earned credits: ${s.credits} / ${RULES.minCredits} required`, pass:s.credits>=RULES.minCredits },
+    { label:`CGPA: ${s.cgpa.toFixed(2)} / minimum ${RULES.minCgpa.toFixed(2)}`, pass:s.cgpa>=RULES.minCgpa },
+    { label:"All required courses passed", pass:s.requiredPassed },
+    { label:"Financial clearance", pass:s.finance },
+    { label:"Library clearance", pass:s.library },
+  ];
+}
+
+function checkEligibility(){
+  const s = STUDENTS[sel.value];
+  const checks = evaluate(s);
+  const academicOk = checks.slice(0,3).every(c=>c.pass);
+  const clearanceOk = checks.slice(3).every(c=>c.pass);
+  const status = academicOk && clearanceOk ? "Eligible"
+               : academicOk ? "Pending" : "Not Eligible";
+
+  document.getElementById("checks").innerHTML = checks.map(c=>
+    `<div class="check"><span>${c.label}</span><span class="${c.pass?'pass':'fail'}">${c.pass?'✓ PASS':'✗ FAIL'}</span></div>`
+  ).join("");
+
+  let appId = null;
+  if(status !== "Not Eligible"){
+    appId = "APP-2026-" + String(applications.length+1).padStart(3,"0");
+    applications.push({ appId, name:s.name, studentId:s.id,
+      status: status==="Eligible" ? "Department Recommendation" : "Pending Clearance",
+      stage: status==="Eligible" ? 4 : 3, certNo:null, cgpa:s.cgpa, credits:s.credits });
+    save();
+  }
+
+  const cls = status==="Eligible" ? "r-ok" : status==="Pending" ? "r-warn" : "r-bad";
+  const msg = status==="Eligible"
+      ? `✅ ELIGIBLE — Application submitted: ${appId}<br><small>Routed to Department Recommendation. Track it in the Track tab.</small>`
+    : status==="Pending"
+      ? `⏳ PENDING — Application submitted: ${appId}<br><small>Complete the failed clearance(s), then the application moves to approval.</small>`
+      : `❌ NOT ELIGIBLE — Academic requirements are not met yet.<br><small>Complete the failed requirement(s) and apply again.</small>`;
+  document.getElementById("resultBox").innerHTML = `<div class="result ${cls}">${msg}</div>`;
+}
+
+/* ---------- Tracking ---------- */
+const STAGES = ["Application Submitted","Academic Check","Clearance Check","Eligibility Decision",
+                "Department Recommendation","Examination Office Verification","Degree Issued"];
+
+function trackApp(){
+  const id = document.getElementById("trackId").value.trim().toUpperCase();
+  const app = applications.find(a=>a.appId===id);
+  const box = document.getElementById("trackResult");
+  if(!app){ box.innerHTML = '<div class="result r-bad">No application found with this ID.</div>'; return; }
+  const badge = app.status==="Degree Issued" ? "b-ok"
+              : app.status.includes("Pending") ? "b-warn" : "b-info";
+  box.innerHTML = `
+    <p style="margin-top:16px"><b>${app.name}</b> (${app.studentId}) &nbsp;
+    <span class="badge ${badge}">${app.status}</span></p>
+    <div class="timeline">${STAGES.map((st,i)=>{
+      const done = i < app.stage, now = i === app.stage && app.stage < 6;
+      return `<div class="tl"><span class="dot ${done?'done':now?'now':''}"></span>
+              <span>${st}${done?' ✓':now?' — in progress':''}</span></div>`;
+    }).join("")}</div>
+    ${app.certNo ? `<p class="note">Certificate No: <b>${app.certNo}</b></p>` : ""}`;
+}
+
+/* ---------- Office ---------- */
+function renderQueue(){
+  const q = document.getElementById("queue");
+  if(!applications.length){ q.innerHTML = "<p>No applications yet.</p>"; return; }
+  q.innerHTML = `<table><tr><th>Application</th><th>Student</th><th>Credits / CGPA</th><th>Status</th><th>Action</th></tr>` +
+    applications.map((a,i)=>{
+      const badge = a.status==="Degree Issued" ? "b-ok"
+                  : a.status.includes("Pending") ? "b-warn" : "b-info";
+      const action = a.status==="Degree Issued" ? `<span class="badge b-ok">${a.certNo}</span>`
+        : a.status.includes("Pending") ? `<span style="color:var(--muted);font-size:13px">Waiting for clearance</span>`
+        : `<button class="btn small" onclick="approve(${i})">Approve &amp; Issue Degree</button>`;
+      return `<tr><td>${a.appId}</td><td>${a.name}<br><small>${a.studentId}</small></td>
+              <td>${a.credits} cr / ${a.cgpa.toFixed(2)}</td>
+              <td><span class="badge ${badge}">${a.status}</span></td><td>${action}</td></tr>`;
+    }).join("") + "</table>";
+}
+
+function approve(i){
+  const a = applications[i];
+  a.status = "Degree Issued"; a.stage = 6;
+  a.certNo = "DIU-CSE-2026-" + String(certSeq++).padStart(4,"0");
+  save(); renderQueue();
+  document.getElementById("certArea").innerHTML = `
+    <div class="cert">
+      <div class="uni">Daffodil International University</div>
+      <h3>Degree Certificate</h3>
+      <div class="meta">This is to certify that</div>
+      <div class="name">${a.name}</div>
+      <div class="meta">Student ID: ${a.studentId}<br>
+      has successfully completed all requirements for the degree of<br>
+      <b>Bachelor of Science in Computer Science &amp; Engineering</b><br>
+      Credits Earned: ${a.credits} &nbsp;·&nbsp; CGPA: ${a.cgpa.toFixed(2)}</div>
+      <div class="no">Certificate No: ${a.certNo}</div>
+      <div class="meta">Verify at the Verify Certificate tab using this number.</div>
+    </div>`;
+  document.getElementById("certArea").scrollIntoView({behavior:"smooth"});
+}
+
+/* ---------- Verify ---------- */
+function verifyCert(){
+  const no = document.getElementById("certNo").value.trim().toUpperCase();
+  const app = applications.find(a=>a.certNo===no);
+  const box = document.getElementById("verifyResult");
+  if(!app){ box.innerHTML = '<div class="result r-bad">❌ INVALID — No degree record found for this certificate number.</div>'; return; }
+  box.innerHTML = `<div class="result r-ok">✅ VALID CERTIFICATE</div>
+    <table><tr><th>Certificate No</th><td>${app.certNo}</td></tr>
+    <tr><th>Graduate</th><td>${app.name} (${app.studentId})</td></tr>
+    <tr><th>Degree</th><td>B.Sc. in Computer Science &amp; Engineering</td></tr>
+    <tr><th>Credits / CGPA</th><td>${app.credits} credits · CGPA ${app.cgpa.toFixed(2)}</td></tr>
+    <tr><th>Status</th><td><span class="badge b-ok">Issued &amp; Valid</span></td></tr></table>`;
+}
+</script>
+</body>
+</html>
