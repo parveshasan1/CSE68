@@ -4,129 +4,235 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Graduation Eligibility Verification & Degree Issuance System — DIU CSE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --navy:#123a6d; --navy2:#0c2a52; --teal:#0e7c86; --gold:#c9a227;
-    --bg:#f2f5f9; --card:#ffffff; --ink:#1c2733; --muted:#64748b;
-    --ok:#15803d; --bad:#b91c1c; --warn:#b45309; --line:#dbe4ee;
+    --navy:#0b2a52; --navy2:#123a6d; --blue:#1d5fb8; --teal:#0e7c86; --gold:#c9a227;
+    --bg:#eef2f7; --card:#ffffff; --ink:#16222f; --muted:#5b6b7d; --line:#dde6f0;
+    --ok:#15803d; --bad:#b91c1c; --warn:#b45309;
+    --shadow:0 10px 30px rgba(11,42,82,.08); --shadow-sm:0 3px 12px rgba(11,42,82,.07);
   }
-  *{box-sizing:border-box; margin:0; padding:0;}
-  body{font-family:"Segoe UI",Calibri,Arial,sans-serif; background:var(--bg); color:var(--ink);}
-  header{background:linear-gradient(135deg,var(--navy2),var(--navy) 55%,var(--teal)); color:#fff; padding:26px 20px 0;}
-  .wrap{max-width:1080px; margin:0 auto; padding:0 16px;}
-  .dept{font-size:13px; letter-spacing:2px; text-transform:uppercase; opacity:.85;}
-  h1{font-size:28px; line-height:1.25; margin:6px 0 4px;}
-  .sub{opacity:.9; font-size:15px; margin-bottom:18px;}
-  nav{display:flex; gap:6px; flex-wrap:wrap;}
-  nav button{background:rgba(255,255,255,.14); color:#fff; border:none; padding:10px 16px;
-    border-radius:10px 10px 0 0; cursor:pointer; font-size:14.5px; font-weight:600;}
-  nav button.active{background:var(--bg); color:var(--navy);}
-  main{padding:24px 0 50px;}
-  .tab{display:none;} .tab.active{display:block;}
-  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px;}
-  .card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px;
-    box-shadow:0 2px 10px rgba(18,58,109,.06);}
-  .card h3{color:var(--navy); margin-bottom:8px; font-size:17px;}
-  .card p{color:var(--muted); font-size:14.5px; line-height:1.55;}
-  h2{color:var(--navy); margin:6px 0 14px; font-size:22px;}
-  .steps{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:16px 0;}
-  .step{background:#fff; border:1px solid var(--line); border-top:4px solid var(--teal);
-    border-radius:12px; padding:14px; font-size:13.5px;}
-  .step b{display:block; color:var(--navy); margin-bottom:4px; font-size:14px;}
-  .step .n{display:inline-block; background:var(--navy); color:#fff; width:22px; height:22px;
-    border-radius:50%; text-align:center; line-height:22px; font-size:12px; margin-bottom:6px;}
-  label{display:block; font-size:13.5px; font-weight:600; color:var(--navy); margin:12px 0 5px;}
-  select,input{width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:9px; font-size:15px; background:#fff;}
-  .btn{background:var(--navy); color:#fff; border:none; padding:11px 20px; border-radius:9px;
-    font-size:15px; font-weight:600; cursor:pointer; margin-top:16px;}
-  .btn:hover{background:var(--teal);}
-  .btn.gold{background:var(--gold); color:#231a00;}
-  .btn.ghost{background:#fff; color:var(--navy); border:1.5px solid var(--navy);}
-  .btn.small{padding:7px 13px; font-size:13.5px; margin-top:0;}
-  table{width:100%; border-collapse:collapse; font-size:14.5px; margin-top:10px;}
-  th{background:#e8eff7; color:var(--navy); text-align:left; padding:10px; border:1px solid var(--line);}
-  td{padding:10px; border:1px solid var(--line); vertical-align:top;}
-  .badge{display:inline-block; padding:3px 10px; border-radius:20px; font-size:12.5px; font-weight:700;}
-  .b-ok{background:#dcfce7; color:var(--ok);} .b-bad{background:#fee2e2; color:var(--bad);}
-  .b-warn{background:#fef3c7; color:var(--warn);} .b-info{background:#dbeafe; color:var(--navy);}
-  .check{display:flex; justify-content:space-between; padding:10px 4px; border-bottom:1px dashed var(--line); font-size:15px;}
-  .check:last-child{border-bottom:none;}
-  .pass{color:var(--ok); font-weight:700;} .fail{color:var(--bad); font-weight:700;}
-  .result{margin-top:16px; padding:16px; border-radius:12px; font-size:16px; font-weight:700; text-align:center;}
-  .r-ok{background:#dcfce7; color:var(--ok);} .r-bad{background:#fee2e2; color:var(--bad);}
-  .r-warn{background:#fef3c7; color:var(--warn);}
-  .timeline{margin-top:14px;}
-  .tl{display:flex; gap:12px; padding:9px 0; border-bottom:1px dashed var(--line); font-size:14.5px;}
-  .tl:last-child{border-bottom:none;}
-  .dot{flex:0 0 14px; width:14px; height:14px; border-radius:50%; margin-top:3px; background:#cbd5e1;}
-  .dot.done{background:var(--ok);} .dot.now{background:var(--gold);}
-  .cert{border:3px double var(--gold); border-radius:8px; padding:34px 26px; text-align:center;
-    background:linear-gradient(180deg,#fffdf4,#fff); margin-top:16px;}
-  .cert .uni{font-size:13px; letter-spacing:2.5px; text-transform:uppercase; color:var(--muted);}
-  .cert h3{font-size:26px; color:var(--navy); margin:8px 0; font-family:Georgia,serif;}
-  .cert .name{font-size:24px; font-weight:700; color:var(--ink); margin:10px 0 2px;}
-  .cert .meta{color:var(--muted); font-size:14px; line-height:1.7;}
-  .cert .no{margin-top:14px; font-weight:700; color:var(--teal); letter-spacing:1px;}
-  .note{font-size:13px; color:var(--muted); margin-top:14px; line-height:1.6;}
-  footer{background:var(--navy2); color:#cbd5e1; padding:22px 0; font-size:13.5px; text-align:center; line-height:1.8;}
-  .two{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
-  @media(max-width:760px){.two{grid-template-columns:1fr;} h1{font-size:22px;}}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',"Segoe UI",Calibri,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+
+  /* top bar */
+  .topbar{background:var(--navy);color:#bcd0ea;font-size:12.5px;padding:7px 0;letter-spacing:.4px}
+  .topbar .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+  .topbar b{color:#fff}
+
+  /* navbar */
+  .navbar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50;
+    box-shadow:0 2px 14px rgba(11,42,82,.06)}
+  .navbar .wrap{display:flex;align-items:center;gap:14px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:12px;margin-right:auto}
+  .crest{width:46px;height:46px;border-radius:12px;flex:0 0 46px;
+    background:linear-gradient(140deg,var(--navy2),var(--teal));color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:23px;
+    box-shadow:var(--shadow-sm)}
+  .logo .t1{font-weight:800;color:var(--navy);font-size:16.5px;line-height:1.2}
+  .logo .t2{font-size:12px;color:var(--muted);letter-spacing:1.2px;text-transform:uppercase}
+  nav{display:flex;gap:4px;flex-wrap:wrap}
+  nav button{background:none;border:none;padding:9px 14px;border-radius:9px;cursor:pointer;
+    font-size:14px;font-weight:600;color:var(--muted);font-family:inherit;transition:.15s}
+  nav button:hover{color:var(--navy);background:#eef3fa}
+  nav button.active{background:var(--navy);color:#fff}
+
+  /* hero */
+  .hero{background:
+      radial-gradient(900px 420px at 85% -10%, rgba(14,124,134,.55), transparent 60%),
+      radial-gradient(700px 380px at 0% 110%, rgba(201,162,39,.28), transparent 55%),
+      linear-gradient(135deg,#081f3e, var(--navy2) 55%, #155e75);
+    color:#fff;padding:64px 0 56px}
+  .eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:2.4px;text-transform:uppercase;
+    color:#ffd970;border:1px solid rgba(255,217,112,.45);padding:6px 12px;border-radius:20px;margin-bottom:18px}
+  .hero h1{font-size:42px;line-height:1.16;font-weight:800;max-width:760px}
+  .hero h1 .hl{color:#ffd970}
+  .hero p{margin:18px 0 26px;font-size:16.5px;line-height:1.7;color:#d7e4f5;max-width:680px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{background:var(--navy);color:#fff;border:none;padding:12px 22px;border-radius:10px;
+    font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;transition:.15s}
+  .btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+  .btn.gold{background:linear-gradient(135deg,#e3bc3f,var(--gold));color:#231a00}
+  .btn.glass{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.5)}
+  .btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+  .btn.small{padding:8px 14px;font-size:13.5px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-top:42px}
+  .stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:18px}
+  .stat .v{font-size:30px;font-weight:800}
+  .stat .k{font-size:12.5px;color:#c4d6ee;letter-spacing:1px;text-transform:uppercase;margin-top:2px}
+
+  main{padding:44px 0 64px}
+  .tab{display:none;animation:fade .25s ease}
+  .tab.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .sec-eyebrow{font-size:12px;font-weight:700;letter-spacing:2.2px;text-transform:uppercase;color:var(--teal)}
+  h2{color:var(--navy);font-size:27px;font-weight:800;margin:6px 0 8px}
+  .lead{color:var(--muted);line-height:1.7;max-width:800px;font-size:15.5px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:26px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow-sm)}
+  .card h3{color:var(--navy);font-size:17px;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:14.5px;line-height:1.65}
+  .icon{width:48px;height:48px;border-radius:13px;display:flex;align-items:center;justify-content:center;
+    font-size:23px;margin-bottom:14px;background:#e8f0fb}
+  .icon.teal{background:#e0f2f3}.icon.gold{background:#faf0d2}.icon.green{background:#e2f5e6}
+
+  /* process */
+  .process{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-top:26px}
+  .pstep{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;position:relative;box-shadow:var(--shadow-sm)}
+  .pstep .n{width:30px;height:30px;border-radius:50%;background:linear-gradient(140deg,var(--navy2),var(--teal));
+    color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+  .pstep b{display:block;color:var(--navy);font-size:15px;margin-bottom:5px}
+  .pstep span{font-size:13.5px;color:var(--muted);line-height:1.55}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}
+  @media(max-width:820px){.two{grid-template-columns:1fr}.hero h1{font-size:30px}}
+  label{display:block;font-size:13px;font-weight:700;color:var(--navy);margin:14px 0 6px;letter-spacing:.3px}
+  select,input{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;
+    font-size:15px;background:#fbfcfe;font-family:inherit;color:var(--ink)}
+  select:focus,input:focus{outline:none;border-color:var(--blue);background:#fff}
+  input[readonly]{background:#f1f5fa;color:var(--muted)}
+  .panel-head{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);
+    padding-bottom:14px;margin-bottom:6px}
+  .panel-head h3{margin:0}
+  .panel-head .icon{width:38px;height:38px;font-size:18px;margin:0;border-radius:10px}
+
+  table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:12px;overflow:hidden}
+  th{background:var(--navy);color:#fff;text-align:left;padding:11px 12px;font-size:13px;letter-spacing:.4px}
+  td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:nth-child(even) td{background:#f7fafd}
+  .badge{display:inline-block;padding:4px 11px;border-radius:20px;font-size:12px;font-weight:700;white-space:nowrap}
+  .b-ok{background:#dcfce7;color:var(--ok)} .b-bad{background:#fee2e2;color:var(--bad)}
+  .b-warn{background:#fef3c7;color:var(--warn)} .b-info{background:#dbeafe;color:var(--navy2)}
+
+  .check{display:flex;justify-content:space-between;gap:12px;padding:12px 2px;
+    border-bottom:1px dashed var(--line);font-size:15px}
+  .check:last-child{border-bottom:none}
+  .pass{color:var(--ok);font-weight:800;white-space:nowrap}
+  .fail{color:var(--bad);font-weight:800;white-space:nowrap}
+  .result{margin-top:18px;padding:18px;border-radius:13px;font-size:16px;font-weight:700;text-align:center;line-height:1.6}
+  .result small{font-weight:500}
+  .r-ok{background:#dcfce7;color:var(--ok)} .r-bad{background:#fee2e2;color:var(--bad)}
+  .r-warn{background:#fef3c7;color:var(--warn)}
+
+  .timeline{margin-top:16px}
+  .tl{display:flex;gap:13px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:15px;align-items:center}
+  .tl:last-child{border-bottom:none}
+  .dot{flex:0 0 15px;width:15px;height:15px;border-radius:50%;background:#cbd5e1}
+  .dot.done{background:var(--ok)} .dot.now{background:var(--gold);box-shadow:0 0 0 4px rgba(201,162,39,.25)}
+
+  .cert{border:3px double var(--gold);border-radius:10px;padding:44px 30px;text-align:center;
+    background:linear-gradient(180deg,#fffdf4,#fff);margin-top:22px;box-shadow:var(--shadow)}
+  .cert .seal{font-size:40px}
+  .cert .uni{font-size:12.5px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-top:6px}
+  .cert h3{font-family:'Playfair Display',Georgia,serif;font-size:32px;color:var(--navy);margin:10px 0}
+  .cert .name{font-family:'Playfair Display',Georgia,serif;font-size:27px;font-weight:700;margin:12px 0 4px}
+  .cert .meta{color:var(--muted);font-size:14.5px;line-height:1.85}
+  .cert .no{margin-top:16px;font-weight:800;color:var(--teal);letter-spacing:1.2px}
+  .note{font-size:13px;color:var(--muted);margin-top:16px;line-height:1.65}
+  .alert{background:#fff8e1;border:1px solid #f0d98c;border-left:5px solid var(--gold);
+    border-radius:12px;padding:16px 18px;font-size:14px;color:#6b5510;line-height:1.65;margin-top:26px}
+
+  footer{background:#081f3e;color:#a9c0dd;padding:40px 0 28px;font-size:14px}
+  footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:26px}
+  footer h4{color:#fff;font-size:15px;margin-bottom:10px}
+  footer p,footer li{line-height:1.8;font-size:13.5px}
+  footer ul{list-style:none}
+  .copy{border-top:1px solid rgba(255,255,255,.14);margin-top:28px;padding-top:18px;
+    text-align:center;font-size:12.5px;color:#7e97b8}
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <div class="dept">Daffodil International University · Dept. of CSE</div>
-    <h1>Graduation Eligibility Verification<br>&amp; Degree Issuance System</h1>
-    <div class="sub">System Analysis &amp; Design (CSE227) Course Project · Group 05 · Live Demo</div>
-    <nav>
-      <button class="active" onclick="showTab('home',this)">Home</button>
-      <button onclick="showTab('student',this)">Student Portal</button>
-      <button onclick="showTab('track',this)">Track Application</button>
-      <button onclick="showTab('office',this)">Office / Approval</button>
-      <button onclick="showTab('verify',this)">Verify Certificate</button>
-      <button onclick="showTab('team',this)">Project Team</button>
-    </nav>
+
+<div class="topbar"><div class="wrap">
+  <span><b>Daffodil International University</b> · Department of Computer Science &amp; Engineering</span>
+  <span>System Analysis &amp; Design (CSE227) · Fall 2026</span>
+</div></div>
+
+<div class="navbar"><div class="wrap">
+  <div class="logo">
+    <div class="crest">🎓</div>
+    <div>
+      <div class="t1">Graduation Verification System</div>
+      <div class="t2">Eligibility · Approval · Degree Issuance</div>
+    </div>
   </div>
-</header>
+  <nav>
+    <button class="active" onclick="showTab('home',this)">Home</button>
+    <button onclick="showTab('student',this)">Student Portal</button>
+    <button onclick="showTab('track',this)">Track Application</button>
+    <button onclick="showTab('office',this)">Office / Approval</button>
+    <button onclick="showTab('verify',this)">Verify Certificate</button>
+    <button onclick="showTab('team',this)">Project Team</button>
+  </nav>
+</div></div>
+
+<section class="hero" id="hero">
+  <div class="wrap">
+    <span class="eyebrow">SAD Course Project · Group 05 · Live Demo</span>
+    <h1>Graduation Eligibility Verification <span class="hl">&amp; Degree Issuance</span> System</h1>
+    <p>One digital system from student application to degree issuance — academic validation,
+       clearance checking, eligibility decision, multi-level approval and verifiable certificates,
+       with complete status tracking and audit trail.</p>
+    <div class="cta">
+      <button class="btn gold" onclick="gotoTab('student')">Check Your Eligibility →</button>
+      <button class="btn glass" onclick="gotoTab('verify')">Verify a Certificate</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="v">6</div><div class="k">Process Stages</div></div>
+      <div class="stat"><div class="v">5</div><div class="k">Eligibility Checks</div></div>
+      <div class="stat"><div class="v">3</div><div class="k">Approval Levels</div></div>
+      <div class="stat"><div class="v">100%</div><div class="k">Audit Trail</div></div>
+    </div>
+  </div>
+</section>
 
 <main class="wrap">
 
 <!-- HOME -->
 <section id="home" class="tab active">
-  <h2>One system from application to degree issuance</h2>
-  <p style="color:var(--muted);line-height:1.65;max-width:820px">
-    This proposed system helps authorized university offices review a student's academic record,
-    check graduation requirements, record clearances, make an eligibility decision, obtain required
-    approvals and issue a degree certificate — with status tracking and a full audit trail.</p>
+  <div class="sec-eyebrow">System Overview</div>
+  <h2>How the system works</h2>
+  <p class="lead">Authorized university offices review a student's academic record, check graduation
+  requirements, record clearances, make an eligibility decision, obtain required approvals and issue
+  a degree certificate — reducing repeated manual checking and keeping every decision traceable.</p>
 
-  <div class="steps">
-    <div class="step"><span class="n">1</span><b>Apply</b>Student logs in and submits graduation application.</div>
-    <div class="step"><span class="n">2</span><b>Academic Check</b>Credits, courses, grades &amp; CGPA validated against curriculum rules.</div>
-    <div class="step"><span class="n">3</span><b>Clearance Check</b>Financial, library &amp; departmental clearances verified.</div>
-    <div class="step"><span class="n">4</span><b>Eligibility Decision</b>Rules engine sets Eligible / Pending / Not Eligible.</div>
-    <div class="step"><span class="n">5</span><b>Approvals</b>Department &amp; examination office review and approve.</div>
-    <div class="step"><span class="n">6</span><b>Degree Issuance</b>Certificate record created with unique number &amp; verification.</div>
+  <div class="process">
+    <div class="pstep"><div class="n">1</div><b>Application</b><span>Student signs in, confirms details and submits the graduation request.</span></div>
+    <div class="pstep"><div class="n">2</div><b>Academic Check</b><span>Curriculum, courses, grades, credits &amp; CGPA validated by configurable rules.</span></div>
+    <div class="pstep"><div class="n">3</div><b>Clearance Check</b><span>Financial, library and departmental clearances verified.</span></div>
+    <div class="pstep"><div class="n">4</div><b>Eligibility Decision</b><span>Rules engine sets Eligible, Pending or Not Eligible with reasons.</span></div>
+    <div class="pstep"><div class="n">5</div><b>Approvals</b><span>Department recommendation and examination office verification.</span></div>
+    <div class="pstep"><div class="n">6</div><b>Degree Issuance</b><span>Certificate record created with unique number and verification facility.</span></div>
   </div>
 
   <div class="grid">
-    <div class="card"><h3>🎓 For Students</h3><p>Apply online, see exactly which requirements pass or fail, and track your application at every stage — no repeated office visits.</p></div>
-    <div class="card"><h3>🏛️ For Offices</h3><p>One review queue with academic results, clearance status and decision history, replacing repeated manual checking.</p></div>
-    <div class="card"><h3>🔎 For Verifiers</h3><p>Every issued degree gets a unique certificate number that employers can verify instantly.</p></div>
-    <div class="card"><h3>🛡️ Audit Trail</h3><p>Every check, decision, approval and issuance is recorded — fully traceable and accountable.</p></div>
+    <div class="card"><div class="icon">🎓</div><h3>For Students</h3>
+      <p>Apply online, see exactly which requirements pass or fail, and track your application at every stage — no repeated office visits.</p></div>
+    <div class="card"><div class="icon teal">🏛️</div><h3>For Offices</h3>
+      <p>One review queue with academic results, clearance status and full decision history, replacing repeated manual checking.</p></div>
+    <div class="card"><div class="icon gold">🔎</div><h3>For Verifiers</h3>
+      <p>Every issued degree carries a unique certificate number that employers and institutions can verify instantly.</p></div>
+    <div class="card"><div class="icon green">🛡️</div><h3>Audit &amp; Security</h3>
+      <p>Role-based access and a complete audit trail of checks, decisions, approvals and certificate issuance.</p></div>
   </div>
 
-  <p class="note">⚠️ Demo system: this is a proposed academic project mechanism. Credit requirements, CGPA,
-  clearance rules and fees shown here are configurable demo values and must be confirmed against official
-  university policy for the student's admission batch.</p>
+  <div class="alert"><b>Policy note:</b> this is a proposed academic project mechanism and demo.
+  Credit requirements, CGPA, grade rules, clearance requirements, approval sequence and fees must be
+  configured from the official university policy and curriculum applicable to the student's admission batch.</div>
 </section>
 
 <!-- STUDENT -->
 <section id="student" class="tab">
-  <h2>Student Portal — Apply &amp; Check Eligibility</h2>
+  <div class="sec-eyebrow">Student Portal</div>
+  <h2>Apply &amp; check your eligibility</h2>
+  <p class="lead">Select a demo student record and run the eligibility check. The rules engine validates
+  academic requirements and clearances, then submits the application automatically if eligible or pending.</p>
   <div class="two">
     <div class="card">
-      <h3>Graduation Application</h3>
+      <div class="panel-head"><div class="icon">📝</div><h3>Graduation Application</h3></div>
       <label>Select student (demo records)</label>
       <select id="studentSel" onchange="loadStudent()"></select>
       <label>Student ID</label>
@@ -135,12 +241,12 @@
       <input id="fProg" readonly>
       <label>Admission Batch</label>
       <input id="fBatch" readonly>
-      <button class="btn" onclick="checkEligibility()">Check Eligibility &amp; Submit</button>
+      <button class="btn" style="margin-top:20px;width:100%" onclick="checkEligibility()">Check Eligibility &amp; Submit</button>
       <p class="note">Demo rules: minimum <b>140 credits</b>, minimum <b>CGPA 2.50</b>, all required
       courses passed, and financial + library clearance completed.</p>
     </div>
     <div class="card">
-      <h3>Eligibility Result</h3>
+      <div class="panel-head"><div class="icon teal">✅</div><h3>Eligibility Result</h3></div>
       <div id="checks"><p style="color:var(--muted)">Select a student and run the eligibility check.</p></div>
       <div id="resultBox"></div>
     </div>
@@ -149,12 +255,14 @@
 
 <!-- TRACK -->
 <section id="track" class="tab">
-  <h2>Track Application</h2>
-  <div class="card">
-    <label>Application ID</label>
+  <div class="sec-eyebrow">Application Tracking</div>
+  <h2>Track your application</h2>
+  <p class="lead">Enter your Application ID to see the current stage of your graduation application.</p>
+  <div class="card" style="margin-top:22px">
+    <label style="margin-top:0">Application ID</label>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
-      <input id="trackId" placeholder="e.g. APP-2026-001" style="flex:1;min-width:200px">
-      <button class="btn" style="margin-top:0" onclick="trackApp()">Track</button>
+      <input id="trackId" placeholder="e.g. APP-2026-001" style="flex:1;min-width:220px">
+      <button class="btn" onclick="trackApp()">Track</button>
     </div>
     <div id="trackResult"></div>
     <p class="note">Tip: submit an application from the Student Portal first, or try demo IDs
@@ -164,53 +272,83 @@
 
 <!-- OFFICE -->
 <section id="office" class="tab">
-  <h2>Office / Approval Queue</h2>
-  <div class="card">
-    <h3>Applications awaiting review</h3>
+  <div class="sec-eyebrow">Office Dashboard</div>
+  <h2>Approval queue</h2>
+  <p class="lead">Department and examination office reviewers approve eligible applications here.
+  Approval completes the workflow and issues the degree certificate.</p>
+  <div class="card" style="margin-top:22px">
+    <div class="panel-head"><div class="icon gold">🏛️</div><h3>Applications awaiting review</h3></div>
     <div id="queue"></div>
-    <p class="note">Approving an eligible application routes it through Department Recommendation →
-    Examination Office Verification → Degree Issuance, and generates the certificate below.</p>
+    <p class="note">Workflow: Department Recommendation → Examination Office Verification → Degree Issuance.</p>
   </div>
   <div id="certArea"></div>
 </section>
 
 <!-- VERIFY -->
 <section id="verify" class="tab">
-  <h2>Verify Certificate</h2>
-  <div class="card">
-    <label>Certificate Number</label>
+  <div class="sec-eyebrow">Certificate Verification</div>
+  <h2>Verify a degree certificate</h2>
+  <p class="lead">Employers and institutions can confirm the authenticity of an issued degree using its
+  unique certificate number.</p>
+  <div class="card" style="margin-top:22px">
+    <label style="margin-top:0">Certificate Number</label>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
-      <input id="certNo" placeholder="e.g. DIU-CSE-2026-0001" style="flex:1;min-width:200px">
-      <button class="btn" style="margin-top:0" onclick="verifyCert()">Verify</button>
+      <input id="certNo" placeholder="e.g. DIU-CSE-2026-0001" style="flex:1;min-width:220px">
+      <button class="btn" onclick="verifyCert()">Verify</button>
     </div>
     <div id="verifyResult"></div>
-    <p class="note">Demo certificate: <b>DIU-CSE-2026-0001</b>. Certificates issued from the Office tab
-    can also be verified here.</p>
+    <p class="note">Demo certificate: <b>DIU-CSE-2026-0001</b>. Certificates issued from the Office
+    dashboard can also be verified here.</p>
   </div>
 </section>
 
 <!-- TEAM -->
 <section id="team" class="tab">
-  <h2>Project Team — Group 05</h2>
-  <div class="card">
+  <div class="sec-eyebrow">Project Team</div>
+  <h2>Group 05 — CSE 68_F</h2>
+  <p class="lead">B.Sc. in Computer Science &amp; Engineering · System Analysis and Design (CSE227) · Fall 2026</p>
+  <div class="card" style="margin-top:22px">
     <table>
       <tr><th>Member</th><th>Student ID</th><th>Contribution</th></tr>
-      <tr><td>Harun-Or-Rashid</td><td>251-15-006</td><td>System Analysis &amp; Problem Definition</td></tr>
-      <tr><td>Fazle Rabby</td><td>251-15-129</td><td>Use Case Modeling &amp; Requirements Analysis</td></tr>
-      <tr><td>Sanjida Islam</td><td>251-15-281</td><td>Database Design &amp; ERD</td></tr>
-      <tr><td>Ummah Kawser Ananna</td><td>251-15-325</td><td>Graduation Verification Rules &amp; Degree Issuance</td></tr>
-      <tr><td>Nawyaz Ahammed Hridoy</td><td>251-15-139</td><td>UI Design, Testing &amp; Evaluation</td></tr>
+      <tr><td><b>Harun-Or-Rashid</b></td><td>251-15-006</td><td>System Analysis &amp; Problem Definition</td></tr>
+      <tr><td><b>Fazle Rabby</b></td><td>251-15-129</td><td>Use Case Modeling &amp; Requirements Analysis</td></tr>
+      <tr><td><b>Sanjida Islam</b></td><td>251-15-281</td><td>Database Design &amp; ERD</td></tr>
+      <tr><td><b>Ummah Kawser Ananna</b></td><td>251-15-325</td><td>Graduation Verification Rules &amp; Degree Issuance</td></tr>
+      <tr><td><b>Nawyaz Ahammed Hridoy</b></td><td>251-15-139</td><td>UI Design, Testing &amp; Evaluation</td></tr>
     </table>
-    <p class="note">B.Sc. in Computer Science &amp; Engineering · System Analysis and Design (CSE227) ·
-    Section 68_F · Fall 2026</p>
   </div>
 </section>
 
 </main>
 
 <footer>
-  Graduation Eligibility Verification &amp; Degree Issuance System — SAD Course Project, Group 05<br>
-  Proposed academic project mechanism · Demo data only · Confirm all policy values with official university rules
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>🎓 Graduation Verification System</h4>
+        <p>Graduation Eligibility Verification &amp; Degree Issuance System — a proposed university
+        information system for transparent, traceable degree processing.</p>
+      </div>
+      <div>
+        <h4>System Modules</h4>
+        <ul>
+          <li>Student Application &amp; Tracking</li>
+          <li>Academic &amp; Clearance Validation</li>
+          <li>Eligibility Rules Engine</li>
+          <li>Approval Workflow</li>
+          <li>Certificate Issuance &amp; Verification</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Course Project</h4>
+        <p>System Analysis &amp; Design (CSE227)<br>
+        Department of CSE, DIU<br>
+        Section 68_F · Group 05 · Fall 2026</p>
+      </div>
+    </div>
+    <div class="copy">Proposed academic project mechanism · Demo data only ·
+    Confirm all policy values and office procedures with official university rules</div>
+  </div>
 </footer>
 
 <script>
@@ -241,8 +379,15 @@ function showTab(id, btn){
   document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
   document.getElementById(id).classList.add("active");
   document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
-  btn.classList.add("active");
+  if(btn) btn.classList.add("active");
+  document.getElementById("hero").style.display = id==="home" ? "block" : "none";
   if(id==="office") renderQueue();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+function gotoTab(id){
+  const btns = document.querySelectorAll("nav button");
+  const map = {home:0, student:1, track:2, office:3, verify:4, team:5};
+  showTab(id, btns[map[id]]);
 }
 
 /* ---------- Student portal ---------- */
@@ -311,7 +456,7 @@ function trackApp(){
   const badge = app.status==="Degree Issued" ? "b-ok"
               : app.status.includes("Pending") ? "b-warn" : "b-info";
   box.innerHTML = `
-    <p style="margin-top:16px"><b>${app.name}</b> (${app.studentId}) &nbsp;
+    <p style="margin-top:18px"><b>${app.name}</b> (${app.studentId}) &nbsp;
     <span class="badge ${badge}">${app.status}</span></p>
     <div class="timeline">${STAGES.map((st,i)=>{
       const done = i < app.stage, now = i === app.stage && app.stage < 6;
@@ -332,7 +477,7 @@ function renderQueue(){
       const action = a.status==="Degree Issued" ? `<span class="badge b-ok">${a.certNo}</span>`
         : a.status.includes("Pending") ? `<span style="color:var(--muted);font-size:13px">Waiting for clearance</span>`
         : `<button class="btn small" onclick="approve(${i})">Approve &amp; Issue Degree</button>`;
-      return `<tr><td>${a.appId}</td><td>${a.name}<br><small>${a.studentId}</small></td>
+      return `<tr><td><b>${a.appId}</b></td><td>${a.name}<br><small>${a.studentId}</small></td>
               <td>${a.credits} cr / ${a.cgpa.toFixed(2)}</td>
               <td><span class="badge ${badge}">${a.status}</span></td><td>${action}</td></tr>`;
     }).join("") + "</table>";
@@ -345,6 +490,7 @@ function approve(i){
   save(); renderQueue();
   document.getElementById("certArea").innerHTML = `
     <div class="cert">
+      <div class="seal">🎓</div>
       <div class="uni">Daffodil International University</div>
       <h3>Degree Certificate</h3>
       <div class="meta">This is to certify that</div>
@@ -354,7 +500,7 @@ function approve(i){
       <b>Bachelor of Science in Computer Science &amp; Engineering</b><br>
       Credits Earned: ${a.credits} &nbsp;·&nbsp; CGPA: ${a.cgpa.toFixed(2)}</div>
       <div class="no">Certificate No: ${a.certNo}</div>
-      <div class="meta">Verify at the Verify Certificate tab using this number.</div>
+      <div class="meta">Verify this certificate in the Verify Certificate tab.</div>
     </div>`;
   document.getElementById("certArea").scrollIntoView({behavior:"smooth"});
 }
