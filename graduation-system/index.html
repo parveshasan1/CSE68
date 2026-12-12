@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Graduation Eligibility Verification & Degree Issuance System — DIU CSE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Pirata+One&display=swap" rel="stylesheet">
 <style>
   :root{
     --navy:#0b2a52; --navy2:#123a6d; --blue:#1d5fb8; --teal:#0e7c86; --gold:#c9a227;
@@ -123,14 +123,52 @@
   .dot{flex:0 0 15px;width:15px;height:15px;border-radius:50%;background:#cbd5e1}
   .dot.done{background:var(--ok)} .dot.now{background:var(--gold);box-shadow:0 0 0 4px rgba(201,162,39,.25)}
 
-  .cert{border:3px double var(--gold);border-radius:10px;padding:44px 30px;text-align:center;
-    background:linear-gradient(180deg,#fffdf4,#fff);margin-top:22px;box-shadow:var(--shadow)}
-  .cert .seal{font-size:40px}
-  .cert .uni{font-size:12.5px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-top:6px}
-  .cert h3{font-family:'Playfair Display',Georgia,serif;font-size:32px;color:var(--navy);margin:10px 0}
-  .cert .name{font-family:'Playfair Display',Georgia,serif;font-size:27px;font-weight:700;margin:12px 0 4px}
-  .cert .meta{color:var(--muted);font-size:14.5px;line-height:1.85}
-  .cert .no{margin-top:16px;font-weight:800;color:var(--teal);letter-spacing:1.2px}
+  .cert{position:relative;border:6px solid #123a8f;outline:2px solid #c9a227;outline-offset:-14px;
+    background:linear-gradient(180deg,#ffffff 78%,#fdf6dd 100%);margin-top:22px;padding:44px 40px 30px;
+    text-align:center;box-shadow:var(--shadow);overflow:hidden}
+  .cert .corner{position:absolute;font-size:44px;color:#c9a227;line-height:1}
+  .cert .c-tl{top:16px;left:20px}.cert .c-tr{top:16px;right:20px;transform:scaleX(-1)}
+  .cert .brand{display:flex;align-items:center;justify-content:center;gap:16px}
+  .cert .shield{width:58px;height:66px;background:linear-gradient(160deg,#123a8f,#0e7c86);color:#fff;
+    clip-path:polygon(50% 0,100% 12%,100% 62%,50% 100%,0 62%,0 12%);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800}
+  .cert .shield .bk{font-size:19px}.cert .shield .diu{font-size:15px;letter-spacing:1px}
+  .cert .uni-name{text-align:left;line-height:1.05}
+  .cert .uni-name .l1{font-size:31px;font-weight:800;color:#123a8f;font-style:italic}
+  .cert .uni-name .l2{font-size:19px;font-weight:600;color:#123a8f;font-style:italic}
+  .cert .uni-name .l2 .leaf{color:#58a832}
+  .cert .degree{font-family:'Pirata One',serif;font-size:52px;color:#0b1e3f;margin:20px 0 0;line-height:1.1}
+  .cert .in{font-family:'Playfair Display',Georgia,serif;font-size:19px;color:#0b1e3f}
+  .cert .program{font-family:'Playfair Display',Georgia,serif;font-size:25px;font-weight:700;color:#0b1e3f;margin-top:2px}
+  .cert .rule{display:flex;align-items:center;gap:12px;justify-content:center;margin:16px auto 4px;max-width:640px}
+  .cert .rule .line{flex:1;height:1.5px;background:linear-gradient(90deg,transparent,#c9a227)}
+  .cert .rule .line.r{background:linear-gradient(90deg,#c9a227,transparent)}
+  .cert .rule .orn{color:#c9a227;font-size:20px}
+  .cert .body{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:18.5px;
+    color:#1c2b3a;line-height:1.75;max-width:720px;margin:10px auto 0}
+  .cert .body .sname{font-style:normal;font-weight:700;color:#0b1e3f}
+  .cert .foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:26px;gap:10px}
+  .cert .sig{flex:1;text-align:center}
+  .cert .sig .sign{font-family:'Playfair Display',serif;font-style:italic;font-size:24px;color:#24344d;height:34px}
+  .cert .sig .sline{border-top:1.5px solid #24344d;margin:2px 18px 7px}
+  .cert .sig .role{font-weight:700;font-size:14.5px;color:#0b1e3f}
+  .cert .sig .org{font-size:13px;color:var(--muted)}
+  .cert .seal-wrap{flex:0 0 150px;text-align:center}
+  .cert .seal{width:112px;height:112px;margin:0 auto;border-radius:50%;position:relative;z-index:2;
+    background:radial-gradient(circle at 35% 30%,#ffe98a,#e8b93b 55%,#b8860b);
+    border:3px dashed #8a6408;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    color:#5c4303;box-shadow:0 6px 16px rgba(184,134,11,.4)}
+  .cert .seal .cap{font-size:30px;line-height:1}
+  .cert .seal .st{font-size:10.5px;font-weight:800;letter-spacing:.6px}
+  .cert .seal .sd{font-size:17px;font-weight:800}
+  .cert .ribbons{display:flex;justify-content:center;gap:8px;margin-top:-16px}
+  .cert .ribbon{width:34px;height:58px;background:linear-gradient(180deg,#1d4fa3,#0b2a52);
+    clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
+  .cert .certno{margin-top:14px;font-weight:800;color:#0e7c86;letter-spacing:1.2px;font-size:14.5px}
+  .cert .demo{margin-top:4px;font-size:11.5px;color:#94a3b8;letter-spacing:1.6px;text-transform:uppercase}
+  .cert .wave{position:absolute;left:0;right:0;bottom:0;height:26px;
+    background:linear-gradient(90deg,#0b2a52,#123a8f 55%,#1d5fb8);
+    border-top:3px solid #c9a227;border-radius:50% 50% 0 0/100% 100% 0 0;opacity:.95}
   .note{font-size:13px;color:var(--muted);margin-top:16px;line-height:1.65}
   .alert{background:#fff8e1;border:1px solid #f0d98c;border-left:5px solid var(--gold);
     border-radius:12px;padding:16px 18px;font-size:14px;color:#6b5510;line-height:1.65;margin-top:26px}
@@ -490,17 +528,36 @@ function approve(i){
   save(); renderQueue();
   document.getElementById("certArea").innerHTML = `
     <div class="cert">
-      <div class="seal">🎓</div>
-      <div class="uni">Daffodil International University</div>
-      <h3>Degree Certificate</h3>
-      <div class="meta">This is to certify that</div>
-      <div class="name">${a.name}</div>
-      <div class="meta">Student ID: ${a.studentId}<br>
-      has successfully completed all requirements for the degree of<br>
-      <b>Bachelor of Science in Computer Science &amp; Engineering</b><br>
-      Credits Earned: ${a.credits} &nbsp;·&nbsp; CGPA: ${a.cgpa.toFixed(2)}</div>
-      <div class="no">Certificate No: ${a.certNo}</div>
-      <div class="meta">Verify this certificate in the Verify Certificate tab.</div>
+      <span class="corner c-tl">❦</span><span class="corner c-tr">❦</span>
+      <div class="brand">
+        <div class="shield"><span class="bk">📖</span><span class="diu">DIU</span></div>
+        <div class="uni-name">
+          <div class="l1">Daffodil</div>
+          <div class="l2">International <span class="leaf">✔</span><br>University</div>
+        </div>
+      </div>
+      <div class="degree">Bachelor of Science</div>
+      <div class="in">in</div>
+      <div class="program">Computer Science and Engineering (CSE)</div>
+      <div class="rule"><span class="line"></span><span class="orn">❧</span><span class="line r"></span></div>
+      <div class="body">This is to certify that <span class="sname">${a.name}</span>
+      (Student ID: ${a.studentId}) has successfully completed all the requirements for the degree of
+      Bachelor of Science in Computer Science and Engineering under Daffodil International University.
+      <br>Credits Earned: ${a.credits} &nbsp;·&nbsp; CGPA: ${a.cgpa.toFixed(2)}</div>
+      <div class="foot">
+        <div class="sig"><div class="sign">Registrar</div><div class="sline"></div>
+          <div class="role">Registrar</div><div class="org">Daffodil International University</div></div>
+        <div class="seal-wrap">
+          <div class="seal"><span class="cap">🎓</span><span class="st">DAFFODIL INTERNATIONAL</span>
+          <span class="sd">DIU</span><span class="st">UNIVERSITY</span></div>
+          <div class="ribbons"><span class="ribbon"></span><span class="ribbon"></span></div>
+        </div>
+        <div class="sig"><div class="sign">Controller</div><div class="sline"></div>
+          <div class="role">Controller of Examinations</div><div class="org">Daffodil International University</div></div>
+      </div>
+      <div class="certno">Certificate No: ${a.certNo}</div>
+      <div class="demo">Demo Certificate — SAD Course Project · Group 05</div>
+      <div class="wave"></div>
     </div>`;
   document.getElementById("certArea").scrollIntoView({behavior:"smooth"});
 }
